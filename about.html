@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About GR Computers – Founded by Ragavandhra, Hyderabad's premier destination for mission-critical hardware solutions and enthusiast-grade custom PC builds since 2014." />
+  <title>About Us | GR COMPUTERS – Hyderabad</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+
+  <style>
+    /* Bento grid for features */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gutter);
+    }
+    .bento-col-2 { grid-column: span 2; }
+
+    /* Timeline */
+    .timeline { position: relative; }
+    .timeline__line {
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: rgba(255,255,255,0.1);
+      transform: translateX(-50%);
+    }
+    .timeline__list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-lg);
+      position: relative;
+    }
+    .timeline__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--gutter);
+      position: relative;
+    }
+    .timeline__card {
+      width: calc(50% - 32px);
+      padding: var(--stack-md) var(--stack-lg);
+    }
+    .timeline__card--right { margin-left: auto; }
+    .timeline__card--left  { text-align: right; }
+    .timeline__dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-secondary-container);
+      border: 4px solid var(--color-background);
+      z-index: 1;
+    }
+    .timeline__year {
+      color: var(--color-secondary-container);
+      font-family: var(--font-display);
+      font-size: var(--text-headline-md-size);
+      font-weight: 700;
+    }
+    .timeline__event-title {
+      font-weight: 700;
+      font-size: var(--text-body-lg-size);
+      margin-bottom: 4px;
+    }
+    .timeline__event-desc {
+      color: var(--color-on-surface-variant);
+      font-size: var(--text-body-md-size);
+    }
+
+    /* Mission stats */
+    .mission-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gutter);
+      text-align: center;
+      padding-top: var(--stack-lg);
+    }
+
+    /* Founder section */
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--section-gap);
+      align-items: center;
+    }
+
+    .founder-img {
+      position: relative;
+    }
+    .founder-img::before {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      background: rgba(0,227,253,0.08);
+      border-radius: 50%;
+      filter: blur(48px);
+    }
+    .founder-img img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: var(--radius-2xl);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .quote-card {
+      display: flex;
+      gap: var(--stack-md);
+      align-items: flex-start;
+      border-radius: var(--radius-xl);
+    }
+    .quote-card__icon {
+      font-size: 40px;
+      color: var(--color-secondary-container);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .quote-card__text {
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    /* Mission section */
+    .mission-section {
+      background: var(--color-surface-container-low);
+      padding-block: var(--section-gap);
+    }
+
+    /* Location */
+    .location-section {
+      background: var(--color-surface-container-low);
+      padding-block: var(--section-gap);
+    }
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gutter);
+      align-items: center;
+    }
+    .location-img {
+      height: 400px;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+    }
+    .location-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 767px) {
+      .founder-grid  { grid-template-columns: 1fr; }
+      .founder-img   { order: -1; }
+      .bento-grid    { grid-template-columns: 1fr; }
+      .bento-col-2   { grid-column: span 1; }
+      .mission-stats { grid-template-columns: repeat(2, 1fr); }
+      .location-grid { grid-template-columns: 1fr; }
+      .location-img  { display: none; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-col-2 { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-orb glow-orb--hero-tl parallax-orb animate-float-subtle" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb--hero-br parallax-orb animate-float-subtle" style="animation-delay:-5s" aria-hidden="true"></div>
+
+  <div id="navbar-placeholder"></div>
+
+  <main id="main-content">
+
+    <!-- Founder / Hero -->
+    <section class="section-py container" style="padding-top:calc(80px + var(--section-gap))" aria-labelledby="about-heading">
+      <div class="founder-grid">
+        <div style="display:flex;flex-direction:column;gap:var(--stack-lg)">
+          <div>
+            <p class="section-header__label" style="margin-bottom:var(--stack-sm)">Our Legacy</p>
+            <h1 id="about-heading" class="text-display-2xl hero-enter" style="margin-bottom:var(--stack-md)">
+              Crafting High-Performance Futures.
+            </h1>
+          </div>
+          <p class="text-body-lg text-muted hero-enter hero-enter--d1" style="max-width:520px">
+            Founded by <strong style="color:var(--color-secondary-container)">Ragavandhra</strong>, GR COMPUTERS began as a passion project in a small workshop. Today, we stand as Hyderabad's premier destination for mission-critical hardware solutions and enthusiast-grade custom PC builds.
+          </p>
+
+          <div class="glass-card quote-card hero-enter hero-enter--d2" style="padding:var(--stack-lg)">
+            <span class="material-symbols-outlined quote-card__icon" aria-hidden="true">format_quote</span>
+            <p class="quote-card__text">
+              "Precision is not just a standard; it's our identity. Every circuit we touch and every rig we build is a testament to our commitment to technical excellence."
+            </p>
+          </div>
+        </div>
+
+        <div class="founder-img fade-up fade-up--d2">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0bWgjRUACkG6gWvPV-oIy3n03j1j8ExPQVhYVPpca88eyt-N1uyPV9mj6evdV4kYR65Eut72VOpiTRN2MZGi9GqilGC4zNF5X8uHWluVyrosUOVv68F9W4qMNaccUCd646m9wHVHpi0bTLPez833FECDGbt-NdAR1Nf0iYIIenbqdegI-ngJxynddBzwwBn5a1UMFN4lsIrY_iAhYenqlYyDauaSPtS8MPXTMEzFewsvYnnB3MQE2OQypdz2Fs3mZUrmp8j9-JgQ"
+            alt="GR Computers founder – professional hardware engineer in a high-tech workshop"
+            width="540"
+            height="675"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="mission-section" aria-labelledby="mission-heading">
+      <div class="container" style="text-align:center">
+        <h2 id="mission-heading" class="text-headline-lg fade-up" style="margin-bottom:var(--stack-md)">Our Core Mission</h2>
+        <p class="text-body-lg text-muted fade-up fade-up--d1" style="max-width:720px;margin-inline:auto;line-height:1.7">
+          To bridge the gap between complex technology and the user. We strive to provide enterprise-grade reliability to the individual professional and the passionate gamer alike.
+        </p>
+
+        <div class="mission-stats">
+          <div class="fade-up">
+            <div class="stat-item__value" data-counter="10" data-suffix="+">10+</div>
+            <div class="stat-item__label">Years Experience</div>
+          </div>
+          <div class="fade-up fade-up--d1">
+            <div class="stat-item__value" data-counter="5000" data-suffix="k+">5k+</div>
+            <div class="stat-item__label">Repairs Done</div>
+          </div>
+          <div class="fade-up fade-up--d2">
+            <div class="stat-item__value" data-counter="1200" data-suffix="">1.2k</div>
+            <div class="stat-item__label">Custom Rigs</div>
+          </div>
+          <div class="fade-up fade-up--d3">
+            <div class="stat-item__value" data-counter="99" data-suffix="%">99%</div>
+            <div class="stat-item__label">Success Rate</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento -->
+    <section class="section-py container" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="visually-hidden">Why Choose GR Computers</h2>
+      <div class="bento-grid">
+        <article class="glass-card bento-col-2 fade-up" style="padding:var(--stack-lg)">
+          <span class="material-symbols-outlined" style="font-size:48px;color:var(--color-secondary-container);margin-bottom:var(--stack-md)" aria-hidden="true">verified</span>
+          <h3 class="text-headline-md" style="margin-bottom:var(--stack-sm)">Uncompromised Quality</h3>
+          <p class="text-muted" style="line-height:1.7">We source components directly from manufacturers, ensuring every transistor meets our rigorous bench-testing standards before it reaches your desk.</p>
+        </article>
+
+        <article class="glass-card fade-up fade-up--d1" style="padding:var(--stack-lg)">
+          <span class="material-symbols-outlined" style="font-size:48px;color:var(--color-secondary-container);margin-bottom:var(--stack-md)" aria-hidden="true">bolt</span>
+          <h3 class="text-headline-md" style="margin-bottom:var(--stack-sm)">Quick Turnaround</h3>
+          <p class="text-muted" style="line-height:1.7">Your time is mission-critical. Most repairs are diagnosed and resolved within 24–48 hours.</p>
+        </article>
+
+        <article class="glass-card fade-up fade-up--d2" style="padding:var(--stack-lg)">
+          <span class="material-symbols-outlined" style="font-size:48px;color:var(--color-secondary-container);margin-bottom:var(--stack-md)" aria-hidden="true">payments</span>
+          <h3 class="text-headline-md" style="margin-bottom:var(--stack-sm)">Affordable Solutions</h3>
+          <p class="text-muted" style="line-height:1.7">Premium service shouldn't mean predatory pricing. We offer transparent, tiered pricing for all budgets.</p>
+        </article>
+
+        <article class="glass-card bento-col-2 fade-up fade-up--d1" style="padding:var(--stack-lg)">
+          <span class="material-symbols-outlined" style="font-size:48px;color:var(--color-secondary-container);margin-bottom:var(--stack-md)" aria-hidden="true">terminal</span>
+          <h3 class="text-headline-md" style="margin-bottom:var(--stack-sm)">Experienced Specialists</h3>
+          <p class="text-muted" style="line-height:1.7">Our team consists of certified engineers who live and breathe hardware. From liquid cooling loops to micro-soldering, we handle it all.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section-py container" aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading" class="text-headline-lg fade-up" style="text-align:center;margin-bottom:var(--section-gap)">Our Journey</h2>
+
+      <div class="timeline">
+        <div class="timeline__line" aria-hidden="true"></div>
+        <ul class="timeline__list" aria-label="GR Computers milestones">
+
+          <li class="timeline__item fade-up">
+            <div class="glass-card timeline__card timeline__card--left">
+              <div class="timeline__year">2014</div>
+              <h3 class="timeline__event-title">The Workshop Foundation</h3>
+              <p class="timeline__event-desc">Started as a small specialized repair shop in Hyderabad.</p>
+            </div>
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__card" aria-hidden="true"></div>
+          </li>
+
+          <li class="timeline__item fade-up">
+            <div class="timeline__card" aria-hidden="true"></div>
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="glass-card timeline__card timeline__card--right">
+              <div class="timeline__year">2018</div>
+              <h3 class="timeline__event-title">Performance Expansion</h3>
+              <p class="timeline__event-desc">Launched our custom PC building division for gaming enthusiasts.</p>
+            </div>
+          </li>
+
+          <li class="timeline__item fade-up">
+            <div class="glass-card timeline__card timeline__card--left">
+              <div class="timeline__year">2024</div>
+              <h3 class="timeline__event-title">The Modern Hub</h3>
+              <p class="timeline__event-desc">Opening our new flagship facility at Kattedan to serve more customers.</p>
+            </div>
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__card" aria-hidden="true"></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section class="location-section" aria-labelledby="location-heading">
+      <div class="container">
+        <div class="location-grid">
+          <div style="display:flex;flex-direction:column;gap:var(--stack-md)" class="fade-up">
+            <h2 id="location-heading" class="text-headline-lg">Find Our Lab</h2>
+            <p class="text-body-lg text-muted" style="line-height:1.7">Located in the heart of Hyderabad's industrial and residential hub, our facility is equipped with state-of-the-art diagnostic tools.</p>
+
+            <div style="display:flex;flex-direction:column;gap:var(--stack-sm)">
+              <div class="contact-item">
+                <span class="material-symbols-outlined contact-item__icon" aria-hidden="true">location_on</span>
+                <span class="contact-item__text">Shop no 6-6-4/2 S, 48/13, Kattedan towards Aaramghar X Road, Hyderabad</span>
+              </div>
+              <div class="contact-item">
+                <span class="material-symbols-outlined contact-item__icon" aria-hidden="true">schedule</span>
+                <span class="contact-item__text">Mon–Sat: 10AM – 8PM</span>
+              </div>
+              <div class="contact-item">
+                <span class="material-symbols-outlined contact-item__icon" aria-hidden="true">call</span>
+                <span class="contact-item__text"><a href="tel:09949989120">09949989120</a></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-img glass-card fade-up fade-up--d2 hidden-mobile" aria-hidden="true">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_mpOxmR1eu5lswh1a2AQG6BwMO-37muv2HNt-4JmAGYqgzd_5FaJYSEeE5lLaT1Jw7DiRAlg1VcgfsJ-04wxOh_xRVSGW3xNlkZvosRB3sjzMLz4kEfHqu1hzH1sw4N-LmeC7ySyodn8KDy3xwh7QuaAa1X59g2XJz6RpCQSL4kTKSrgEcR57VYI5w3qqMQ--IBmOySMO8ur9v7oRc0jPaG4hopLrsa85alXu_FQpf8sJRDIOQMldYykmnnJ12fgDbDKTsJ9rtnE"
+              alt="GR Computers storefront in Hyderabad"
+              width="600"
+              height="400"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="section-py container" aria-label="Authorized brands">
+      <h2 class="text-headline-md fade-up" style="text-align:center;margin-bottom:var(--stack-lg)">Authorized &amp; Trusted By</h2>
+      <div class="trust-strip fade-up fade-up--d1" aria-label="Partner brands: Intel, AMD, NVIDIA, ASUS, MSI">
+        <span class="trust-strip__item">INTEL</span>
+        <span class="trust-strip__item">AMD</span>
+        <span class="trust-strip__item">NVIDIA</span>
+        <span class="trust-strip__item">ASUS</span>
+        <span class="trust-strip__item">MSI</span>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-py container" style="padding-bottom:var(--section-gap)">
+      <div class="glass-card cta-banner fade-up" style="border-radius:var(--radius-2xl)">
+        <h2 class="cta-banner__title">Ready to boost your performance?</h2>
+        <p class="cta-banner__desc">Don't settle for average. Get the technical edge with GR COMPUTERS' expert diagnostic and assembly services.</p>
+        <div class="cta-banner__actions">
+          <a href="contact.html" class="btn btn--primary btn-press" data-track="about-cta-repair">Schedule a Repair</a>
+          <a href="services.html" class="btn btn--ghost btn-press">Browse Services</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <style>
+    .visually-hidden { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+  </style>
+</body>
+</html>

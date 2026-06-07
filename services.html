@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GR Computers services – Computer repair, software solutions, hardware upgrades, data recovery, printer services and project work in Hyderabad." />
+  <title>Services | GR COMPUTERS – Hyderabad</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+
+  <style>
+    /* Services layout: sidebar + main */
+    .services-layout {
+      display: flex;
+      gap: var(--gutter);
+      padding-top: 24px;
+      padding-bottom: var(--section-gap);
+      align-items: flex-start;
+    }
+
+    .services-sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 100px;
+      background: rgba(25, 28, 30, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl);
+      padding: var(--stack-lg);
+      height: calc(100vh - 120px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar__heading {
+      color: var(--color-secondary-container);
+      font-family: var(--font-display);
+      font-size: var(--text-headline-md-size);
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+
+    .sidebar__nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-sm);
+      flex: 1;
+    }
+
+    .sidebar__link {
+      display: flex;
+      align-items: center;
+      gap: var(--stack-md);
+      padding: 12px var(--stack-md);
+      border-radius: var(--radius-md);
+      color: var(--color-on-surface-variant);
+      font-size: var(--text-body-lg-size);
+      transition: var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .sidebar__link:hover,
+    .sidebar__link.active-nav-link {
+      background: rgba(0, 227, 253, 0.1);
+      color: var(--color-secondary-container);
+    }
+
+    .sidebar__link.active-nav-link {
+      font-weight: 700;
+    }
+
+    .sidebar__footer {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: var(--stack-md);
+      margin-top: var(--stack-md);
+    }
+
+    .sidebar__footer-label {
+      font-family: var(--font-label);
+      font-size: var(--text-label-sm-size);
+      color: var(--color-on-surface-variant);
+      margin-bottom: var(--stack-sm);
+    }
+
+    .sidebar__phone {
+      background: rgba(0, 227, 253, 0.1);
+      border-radius: var(--radius-md);
+      padding: var(--stack-md);
+      color: var(--color-secondary-container);
+      font-weight: 700;
+      font-size: var(--text-body-md-size);
+    }
+
+    /* Service sections */
+    .services-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .services-hero {
+      margin-bottom: var(--section-gap);
+    }
+
+    /* Feature service card (large) */
+    .service-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 360px;
+    }
+
+    .service-feature__img {
+      height: 100%;
+      min-height: 240px;
+    }
+
+    .service-feature__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .glass-card:hover .service-feature__img img {
+      transform: scale(1.07);
+    }
+
+    .service-feature__body {
+      padding: var(--stack-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .service-feature__header {
+      display: flex;
+      align-items: center;
+      gap: var(--stack-md);
+      margin-bottom: var(--stack-md);
+    }
+
+    .service-feature__checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: var(--stack-lg);
+    }
+
+    .service-feature__check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-label);
+      font-size: var(--text-label-sm-size);
+      color: var(--color-secondary);
+    }
+
+    .service-feature__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: var(--stack-lg);
+    }
+
+    /* Small services bento */
+    .small-services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gutter);
+    }
+
+    .small-service {
+      padding: var(--stack-lg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .small-service__icon {
+      font-size: 40px;
+      color: var(--color-secondary-container);
+      margin-bottom: var(--stack-md);
+    }
+
+    .small-service__title {
+      font-family: var(--font-display);
+      font-size: var(--text-headline-md-size);
+      margin-bottom: var(--stack-sm);
+    }
+
+    .small-service__desc {
+      color: var(--color-on-surface-variant);
+      font-size: var(--text-body-md-size);
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: var(--stack-md);
+    }
+
+    /* Reversed layout */
+    .service-feature--reverse .service-feature__img { order: 2; }
+    .service-feature--reverse .service-feature__body { order: 1; }
+
+    @media (max-width: 767px) {
+      .services-layout     { flex-direction: column; }
+      .services-sidebar    { display: none; }
+      .service-feature     { grid-template-columns: 1fr; }
+      .service-feature--reverse .service-feature__img { order: 1; }
+      .service-feature--reverse .service-feature__body { order: 2; }
+      .service-feature__checklist { grid-template-columns: 1fr; }
+      .small-services-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .services-sidebar { display: none; }
+      .small-services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-orb parallax-orb" style="width:500px;height:500px;top:-250px;right:-100px;background:var(--color-secondary-container)" aria-hidden="true"></div>
+  <div class="glow-orb parallax-orb" style="width:600px;height:600px;bottom:-300px;left:-200px;background:var(--color-on-tertiary-container)" aria-hidden="true"></div>
+
+  <div id="navbar-placeholder"></div>
+
+  <main id="main-content" style="padding-top:80px">
+    <div class="container">
+      <div class="services-layout">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="services-sidebar" aria-label="Services navigation" data-scrollspy>
+          <h2 class="sidebar__heading">Navigation</h2>
+          <nav class="sidebar__nav">
+            <a href="#computer-repair" class="sidebar__link active-nav-link">
+              <span class="material-symbols-outlined" aria-hidden="true">home_repair_service</span>
+              Computer Repair
+            </a>
+            <a href="#software" class="sidebar__link">
+              <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
+              Software
+            </a>
+            <a href="#hardware" class="sidebar__link">
+              <span class="material-symbols-outlined" aria-hidden="true">developer_board</span>
+              Hardware
+            </a>
+            <a href="#data" class="sidebar__link">
+              <span class="material-symbols-outlined" aria-hidden="true">database</span>
+              Data Recovery
+            </a>
+            <a href="#printer" class="sidebar__link">
+              <span class="material-symbols-outlined" aria-hidden="true">print</span>
+              Printer &amp; Xerox
+            </a>
+            <a href="#project-work" class="sidebar__link">
+              <span class="material-symbols-outlined" aria-hidden="true">architecture</span>
+              Project Work
+            </a>
+          </nav>
+          <div class="sidebar__footer">
+            <p class="sidebar__footer-label">Urgent Support?</p>
+            <div class="sidebar__phone">
+              <a href="tel:09949989120">09949989120</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <div class="services-main">
+
+          <!-- Hero copy -->
+          <div class="services-hero fade-up">
+            <h1 class="text-display-2xl" style="margin-bottom:var(--stack-md);line-height:1">
+              Our <span class="text-cyan">Expertise.</span>
+            </h1>
+            <p class="text-body-lg text-muted" style="max-width:640px;line-height:1.7">
+              Precision hardware engineering, sophisticated software deployments, and mission-critical data recovery solutions for modern technology landscapes.
+            </p>
+          </div>
+
+          <!-- Sections list -->
+          <div style="display:flex;flex-direction:column;gap:48px">
+
+            <!-- Computer Repair -->
+            <section class="glass-card img-zoom-wrap fade-up" id="computer-repair" style="border-radius:var(--radius-2xl);overflow:hidden" aria-labelledby="repair-heading">
+              <div class="service-feature">
+                <div class="service-feature__img">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxQEMLrEQdSe4e0WXATWFyUDbT1FuBjiHU-b2A7uui3in59u-hmYym1fGUrblLrO_enmp921nQHo2rgsA9f1FITAOhVSu9BWZyXICwv6jPg7b-Xe9RD_8LkhIm_GzgxiBMcq2ciuIKlpUZQG1bLW0Y4cy12O1w0huKXbAJVPt3rtOtxchghlIGlEUzIdqJSb30-7ILkzlLmQ6WQkCPUktseOh5dzXtFHV1pg3wp8R4Ydu00Hum53ZiC4cck2rxti2c9UXjJftJ_Zk"
+                    alt="Professional laptop repair on anti-static mat with precision tools"
+                    width="480" height="360"
+                  />
+                </div>
+                <div class="service-feature__body">
+                  <div class="service-feature__header">
+                    <span class="material-symbols-outlined" style="font-size:36px;color:var(--color-secondary-container)" aria-hidden="true">home_repair_service</span>
+                    <h2 id="repair-heading" class="text-headline-lg">Computer Repair</h2>
+                  </div>
+                  <p class="text-muted" style="margin-bottom:var(--stack-md);line-height:1.7">Expert diagnostic and physical restoration services for all laptop and desktop brands. We handle the delicate mechanics that keep your machine running cool and quiet.</p>
+                  <ul class="service-feature__checklist" aria-label="Services included">
+                    <li class="service-feature__check">
+                      <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">check_circle</span> Deep Cleaning
+                    </li>
+                    <li class="service-feature__check">
+                      <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">check_circle</span> Screen Replacement
+                    </li>
+                    <li class="service-feature__check">
+                      <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">check_circle</span> Hinge Repair
+                    </li>
+                    <li class="service-feature__check">
+                      <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">check_circle</span> Keyboard Service
+                    </li>
+                  </ul>
+                  <a href="contact.html" class="btn btn--outline" style="width:fit-content" data-track="repair-inquire">Inquire Pricing</a>
+                </div>
+              </div>
+            </section>
+
+            <!-- Software -->
+            <section class="glass-card img-zoom-wrap fade-up" id="software" style="border-radius:var(--radius-2xl);overflow:hidden" aria-labelledby="software-heading">
+              <div class="service-feature service-feature--reverse">
+                <div class="service-feature__body">
+                  <div class="service-feature__header">
+                    <span class="material-symbols-outlined" style="font-size:36px;color:var(--color-secondary-container)" aria-hidden="true">terminal</span>
+                    <h2 id="software-heading" class="text-headline-lg">Software</h2>
+                  </div>
+                  <p class="text-muted" style="margin-bottom:var(--stack-md);line-height:1.7">Optimization and security for your digital environment. From OS deployments to advanced threat removal, we ensure your workspace is stable and secure.</p>
+                  <ul class="service-feature__checklist">
+                    <li class="service-feature__check">
+                      <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">verified</span> OS Installation
+                    </li>
+                    <li class="service-feature__check">
+                      <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">verified</span> Virus Removal
+                    </li>
+                    <li class="service-feature__check">
+                      <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">verified</span> Windows Setup
+                    </li>
+                    <li class="service-feature__check">
+                      <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">verified</span> Performance Tuning
+                    </li>
+                  </ul>
+                  <a href="contact.html" class="btn btn--outline" style="width:fit-content" data-track="software-book">Book Software Service</a>
+                </div>
+                <div class="service-feature__img">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPqSaYdUHYog-wkSlJlmdHjGUdwUJYS0VWLCzYJhxp9PQ6KA1qsVnq9jkfrmmWpfAF3b4k5DN09AuynagZ0kqd22hksLAcxWKlGobzfU4mqUIbMeyCDwkUVjBksqySm1j7ieI4_h-L5l_e4ql7ZQixmrsw2u9mLvi-yVos19be5vrCYoQt6haDprsjI0K8_DRks1_6xFyPlbeE7k35-JL-_YSG7QpjQvsiTZTWuD4IAAqD6gNRGrdxaj0Q6zaATnBww7YNOF9IKZM"
+                    alt="Cybersecurity code displayed on monitors in a dark room with cyan lighting"
+                    width="480" height="360"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <!-- Hardware -->
+            <section class="glass-card img-zoom-wrap fade-up" id="hardware" style="border-radius:var(--radius-2xl);overflow:hidden" aria-labelledby="hardware-heading">
+              <div class="service-feature">
+                <div class="service-feature__img">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRdJuHC4kH6kaCyKzcajA589OTYryoNdpEZ3hhckqgjC6KXOAuNp_lA12VUj3ORQhrieT-a7yeI_Qd6rtzf_-JDmTY1zT7kd30CzesskzHBTm-qpx0BkCoIUd55O5mTxHl2bNjWDkKqCzjDt7V1LgA4n0BHlTLbOiZy1Yar-X8Ci6bCo7F9Iko67LPMgAw5J1xGr6qMxPdvMQLp2ezNFnzIPAlsl8rFXXssV0MfLKUfxeMcj-xEW3U-3ImgOt7L67Y7aLxAQHqaJ4"
+                    alt="Custom liquid-cooled gaming PC with cyan internal lighting"
+                    width="480" height="360"
+                  />
+                </div>
+                <div class="service-feature__body">
+                  <div class="service-feature__header">
+                    <span class="material-symbols-outlined" style="font-size:36px;color:var(--color-secondary-container)" aria-hidden="true">developer_board</span>
+                    <h2 id="hardware-heading" class="text-headline-lg">Hardware</h2>
+                  </div>
+                  <p class="text-muted" style="margin-bottom:var(--stack-md);line-height:1.7">Custom architectural builds and infrastructure upgrades. We specialize in high-performance liquid cooling and mission-critical network deployments.</p>
+                  <div class="service-feature__chips">
+                    <span class="chip chip--cyan">Custom PCs</span>
+                    <span class="chip chip--cyan">Component Upgrades</span>
+                    <span class="chip chip--cyan">Network Infrastructure</span>
+                  </div>
+                  <a href="contact.html" class="btn btn--outline" style="width:fit-content" data-track="hardware-build">Build My PC</a>
+                </div>
+              </div>
+            </section>
+
+            <!-- Small services bento -->
+            <div class="small-services-grid">
+              <!-- Data Recovery -->
+              <article class="glass-card small-service fade-up" id="data" aria-label="Data Recovery service">
+                <span class="material-symbols-outlined small-service__icon" aria-hidden="true">database</span>
+                <h3 class="small-service__title">Data Recovery</h3>
+                <p class="small-service__desc">Lost your important files? We utilize forensic recovery tools to retrieve data from failed drives and backups.</p>
+                <a href="contact.html" class="arrow-link text-cyan" style="font-weight:700;font-size:14px" data-track="data-learn">
+                  Learn More
+                  <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_forward</span>
+                </a>
+              </article>
+
+              <!-- Printer -->
+              <article class="glass-card small-service fade-up fade-up--d1" id="printer" aria-label="Printer and Xerox service">
+                <span class="material-symbols-outlined small-service__icon" aria-hidden="true">print</span>
+                <h3 class="small-service__title">Printer &amp; Xerox</h3>
+                <p class="small-service__desc">Industrial and home printer maintenance. Cartridge refills and high-speed Xerox machine servicing.</p>
+                <a href="contact.html" class="arrow-link text-cyan" style="font-weight:700;font-size:14px" data-track="printer-learn">
+                  Learn More
+                  <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_forward</span>
+                </a>
+              </article>
+
+              <!-- Project Work -->
+              <article class="glass-card small-service fade-up fade-up--d2" id="project-work" aria-label="Project Work service">
+                <span class="material-symbols-outlined small-service__icon" aria-hidden="true">architecture</span>
+                <h3 class="small-service__title">Project Work</h3>
+                <p class="small-service__desc">Custom technical solutions for institutional and enterprise hardware projects. Engineering-led deployments.</p>
+                <a href="project-work.html" class="arrow-link text-cyan" style="font-weight:700;font-size:14px" data-track="project-explore">
+                  Explore Projects
+                  <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_forward</span>
+                </a>
+              </article>
+            </div>
+
+          </div><!-- /sections list -->
+        </div><!-- /services-main -->
+      </div><!-- /services-layout -->
+    </div><!-- /container -->
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GR Computers pricing – Transparent, honest pricing for computer repair, software fixes, data recovery, printer care and custom builds in Hyderabad." />
+  <title>Pricing | GR COMPUTERS – Hyderabad</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+
+  <style>
+    /* Bento pricing grid */
+    .pricing-bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gutter);
+    }
+
+    .col-8  { grid-column: span 8; }
+    .col-4  { grid-column: span 4; }
+    .col-12 { grid-column: span 12; }
+
+    /* Featured repair card */
+    .repair-card {
+      display: flex;
+      flex-direction: row;
+      gap: var(--stack-lg);
+      padding: var(--stack-lg);
+      position: relative;
+    }
+
+    .repair-card__badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--color-secondary-container);
+      color: var(--color-on-secondary-container);
+      padding: 6px 20px;
+      border-radius: 0 var(--radius-xl) 0 var(--radius-md);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .repair-card__info { flex: 1; }
+    .repair-card__price-box {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-lg);
+      padding: var(--stack-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .repair-card__price-label {
+      font-family: var(--font-label);
+      font-size: var(--text-label-sm-size);
+      color: var(--color-on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--stack-sm);
+    }
+
+    .repair-card__price {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .repair-card__price-amount {
+      font-family: var(--font-display);
+      font-size: var(--text-headline-lg-size);
+      color: var(--color-secondary-container);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .repair-card__price-unit {
+      font-size: var(--text-body-md-size);
+      color: var(--color-on-surface-variant);
+      padding-bottom: 4px;
+    }
+
+    .repair-card__img {
+      margin-top: var(--stack-md);
+      width: 100%;
+      height: 120px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .repair-card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1);
+      opacity: 0.5;
+      transition: all 0.4s ease;
+    }
+
+    .repair-card__price-box:hover .repair-card__img img {
+      filter: grayscale(0);
+      opacity: 0.8;
+    }
+
+    /* Small pricing cards */
+    .mini-price-card {
+      padding: var(--stack-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--stack-md);
+    }
+
+    .mini-price-card__icon {
+      font-size: 32px;
+      margin-bottom: var(--stack-sm);
+    }
+
+    .mini-price-card__title {
+      font-family: var(--font-display);
+      font-size: var(--text-headline-md-size);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .mini-price-card__desc {
+      color: var(--color-on-surface-variant);
+      font-size: var(--text-body-md-size);
+      line-height: 1.6;
+      margin-bottom: var(--stack-md);
+    }
+
+    .mini-price-card__price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: var(--stack-md);
+    }
+
+    .mini-price-card__amount {
+      font-family: var(--font-display);
+      font-size: var(--text-headline-lg-size);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .mini-price-card__unit {
+      color: var(--color-on-surface-variant);
+      font-size: var(--text-body-md-size);
+    }
+
+    /* Feature checklist inside repair card */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-sm);
+      margin-bottom: var(--stack-lg);
+    }
+
+    .feature-list__item {
+      display: flex;
+      align-items: center;
+      gap: var(--stack-sm);
+      color: var(--color-on-surface-variant);
+      font-size: var(--text-body-md-size);
+    }
+
+    .feature-list__icon {
+      color: var(--color-secondary-container);
+      font-size: 18px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-md);
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    /* CTA banner gradient override */
+    .pricing-cta {
+      background: linear-gradient(135deg,
+        rgba(0,227,253,0.08) 0%,
+        rgba(109,112,251,0.08) 100%
+      );
+    }
+
+    @media (max-width: 767px) {
+      .pricing-bento         { grid-template-columns: 1fr; }
+      .col-8, .col-4, .col-12 { grid-column: span 1; }
+      .repair-card           { flex-direction: column; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .pricing-bento { grid-template-columns: repeat(2, 1fr); }
+      .col-8  { grid-column: span 2; }
+      .col-4  { grid-column: span 1; }
+      .col-12 { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-orb parallax-orb" style="width:300px;height:300px;top:80px;left:40px;background:var(--color-secondary-container)" aria-hidden="true"></div>
+  <div class="glow-orb parallax-orb" style="width:400px;height:400px;bottom:80px;right:40px;background:var(--color-on-tertiary-container);animation-delay:-5s" aria-hidden="true"></div>
+
+  <div id="navbar-placeholder"></div>
+
+  <main id="main-content" style="padding-top:80px">
+    <div class="container section-py">
+
+      <!-- Page Hero -->
+      <section class="section-header fade-up" style="margin-bottom:var(--section-gap)">
+        <div class="chip chip--cyan" style="margin-bottom:var(--stack-md);display:inline-flex">
+          <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">verified</span>
+          TRANSPARENT PRICING STRUCTURE
+        </div>
+        <h1 class="text-display-2xl" style="margin-bottom:var(--stack-md)">
+          Professional<br/><span class="text-cyan">Hardware Logistics</span>
+        </h1>
+        <p class="section-header__desc">
+          High-performance diagnostic and repair services tailored for enterprise-grade machines and custom enthusiast rigs.
+        </p>
+      </section>
+
+      <!-- Bento Pricing Grid -->
+      <div class="pricing-bento" aria-label="Pricing options">
+
+        <!-- Featured: Repair (col-8) -->
+        <article class="glass-card col-8 repair-card fade-up" aria-label="Repair pricing – Recommended">
+          <div class="repair-card__badge">RECOMMENDED</div>
+
+          <div class="repair-card__info">
+            <div style="display:flex;align-items:center;gap:var(--stack-sm);margin-bottom:var(--stack-sm)">
+              <span class="material-symbols-outlined text-cyan" aria-hidden="true">build</span>
+              <h2 class="text-headline-md">Repair Pricing</h2>
+            </div>
+            <p class="text-muted" style="line-height:1.6;margin-bottom:var(--stack-lg)">
+              Comprehensive hardware restoration for laptops, desktops, and workstations. Includes deep cleaning and thermal paste re-application.
+            </p>
+            <ul class="feature-list" aria-label="Included services">
+              <li class="feature-list__item">
+                <span class="material-symbols-outlined feature-list__icon" aria-hidden="true">check_circle</span>
+                Component Level Diagnostics
+              </li>
+              <li class="feature-list__item">
+                <span class="material-symbols-outlined feature-list__icon" aria-hidden="true">check_circle</span>
+                Screen &amp; Keyboard Replacement
+              </li>
+              <li class="feature-list__item">
+                <span class="material-symbols-outlined feature-list__icon" aria-hidden="true">check_circle</span>
+                Power Supply Unit Testing
+              </li>
+            </ul>
+            <a href="contact.html" class="btn btn--outline" data-track="pricing-book-repair">Book Repair</a>
+          </div>
+
+          <div class="repair-card__price-box">
+            <p class="repair-card__price-label">Starting From</p>
+            <div class="repair-card__price">
+              <span class="repair-card__price-amount">₹499</span>
+              <span class="repair-card__price-unit">/visit</span>
+            </div>
+            <div class="repair-card__img">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRz4O2QMnhXoCYnCD7qSyFMu38qeA4HgKTVqR7Didho0ICBUMgzUM2h7Muj_ttW6V40PPT9YShmIcZgXCNC-HVnDNA1OA0GTpsemDaUuJPvJ2mJMJkQDT5aajJ9l_lCoHINTOkMumAtpAGVEd4B3GAXChP6xR3_FDIsyBm8Lbs45KcddwKD1kk3e8SggnADX74WR-v6UcHc67erRPN4gGr7ghOYOgSb-4yXLqkudzKNSnrs3vrSqQ3ShBC8rq8IkjlzsaNCW1B3FU"
+                alt="Technician using soldering iron on a motherboard"
+                width="400" height="120"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Software (col-4) -->
+        <article class="glass-card col-4 mini-price-card fade-up fade-up--d1" aria-label="Software pricing">
+          <div>
+            <span class="material-symbols-outlined mini-price-card__icon" style="color:var(--color-on-tertiary-container)" aria-hidden="true">terminal</span>
+            <h3 class="mini-price-card__title">Software</h3>
+            <p class="mini-price-card__desc">OS Installation, Virus Removal, and Performance Tuning.</p>
+            <div class="mini-price-card__price">
+              <span class="mini-price-card__amount">₹750</span>
+              <span class="mini-price-card__unit">flat</span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn--ghost btn--full btn-press" data-track="pricing-software">Get Optimization</a>
+        </article>
+
+        <!-- Printer (col-4) -->
+        <article class="glass-card col-4 mini-price-card fade-up" aria-label="Printer care pricing">
+          <div>
+            <span class="material-symbols-outlined mini-price-card__icon text-cyan" aria-hidden="true">print</span>
+            <h3 class="mini-price-card__title">Printer Care</h3>
+            <p class="mini-price-card__desc">Laser &amp; Inkjet servicing, head alignment, and network setup.</p>
+            <div class="mini-price-card__price">
+              <span class="mini-price-card__amount">₹350</span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn--ghost btn--full btn-press" data-track="pricing-printer">Service Printer</a>
+        </article>
+
+        <!-- Data Recovery (col-4) -->
+        <article class="glass-card col-4 mini-price-card fade-up fade-up--d1" style="position:relative;border-color:rgba(109,112,251,0.3)" aria-label="Data recovery pricing – Critical service">
+          <div class="pricing-card__badge" style="background:var(--color-on-tertiary-container);color:#fff">CRITICAL SERVICE</div>
+          <div>
+            <span class="material-symbols-outlined mini-price-card__icon" style="color:var(--color-error)" aria-hidden="true">database</span>
+            <h3 class="mini-price-card__title">Data Recovery</h3>
+            <p class="mini-price-card__desc">Advanced logical and physical recovery from HDD, SSD, and RAID arrays.</p>
+            <div class="mini-price-card__price">
+              <span class="mini-price-card__amount">₹1,200</span>
+              <span class="mini-price-card__unit">base</span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn--ghost btn--full btn-press" data-track="pricing-data">Rescue My Data</a>
+        </article>
+
+        <!-- Project Work (col-4) -->
+        <article class="glass-card col-4 mini-price-card fade-up fade-up--d2" style="background:rgba(0,227,253,0.04)" aria-label="Project work pricing">
+          <div>
+            <span class="material-symbols-outlined mini-price-card__icon text-cyan" aria-hidden="true">architecture</span>
+            <h3 class="mini-price-card__title">Project Work</h3>
+            <p class="mini-price-card__desc">Custom rigs, liquid cooling loops, and office network deployments.</p>
+            <div class="mini-price-card__price">
+              <span class="mini-price-card__amount text-cyan">Custom</span>
+              <span class="mini-price-card__unit">quote</span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn--primary btn--full btn-press" data-track="pricing-project">Request Proposal</a>
+        </article>
+
+      </div><!-- /pricing-bento -->
+
+      <!-- Warranty notice -->
+      <div class="shimmer-line" style="margin-block:48px"></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--stack-lg);margin-bottom:var(--section-gap)" class="fade-up">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--color-on-surface-variant)">
+          <span class="material-symbols-outlined text-cyan" style="font-size:20px" aria-hidden="true">verified</span>
+          30-Day Service Warranty
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--color-on-surface-variant)">
+          <span class="material-symbols-outlined text-cyan" style="font-size:20px" aria-hidden="true">lock</span>
+          No Hidden Fees
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--color-on-surface-variant)">
+          <span class="material-symbols-outlined text-cyan" style="font-size:20px" aria-hidden="true">receipt_long</span>
+          Quote Before Work
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--color-on-surface-variant)">
+          <span class="material-symbols-outlined text-cyan" style="font-size:20px" aria-hidden="true">support_agent</span>
+          Free Diagnosis Consultation
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <section aria-labelledby="faq-heading" style="margin-bottom:var(--section-gap)">
+        <h2 id="faq-heading" class="text-headline-lg fade-up" style="text-align:center;margin-bottom:var(--stack-lg)">Service Queries</h2>
+
+        <div class="faq-list">
+          <details class="glass-card faq-item fade-up" open>
+            <summary>
+              How long does a standard repair take?
+              <span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="faq-item__answer">Most diagnostic and standard repairs are completed within 24 to 48 hours. Component-level repairs or specific part orders may take up to 3–5 business days.</p>
+          </details>
+
+          <details class="glass-card faq-item fade-up fade-up--d1">
+            <summary>
+              Do you offer any warranty on services?
+              <span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="faq-item__answer">Yes, all hardware repairs come with a standard 30-day service warranty. Replaced components carry their respective manufacturer warranties.</p>
+          </details>
+
+          <details class="glass-card faq-item fade-up fade-up--d2">
+            <summary>
+              Is data recovery guaranteed?
+              <span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="faq-item__answer">While we have a 90%+ success rate, recovery depends on the physical integrity of the storage medium. We offer a 'No Data, No Fee' policy for logical recovery cases.</p>
+          </details>
+
+          <details class="glass-card faq-item fade-up fade-up--d3">
+            <summary>
+              Can I get a quote before committing?
+              <span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="faq-item__answer">Absolutely. We provide a free initial diagnostic consultation and a written quote before any repair work begins. You only pay if you approve the quote.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- CTA Banner -->
+      <div class="glass-card cta-banner pricing-cta fade-up" style="border-radius:var(--radius-2xl)">
+        <h2 class="cta-banner__title">Need a custom hardware build?</h2>
+        <p class="cta-banner__desc">From extreme liquid-cooled gaming beasts to mission-critical AI workstations, we architect the perfect solution.</p>
+        <div class="cta-banner__actions">
+          <a href="contact.html" class="btn btn--primary btn-press" data-track="pricing-cta-build">Start Custom Build</a>
+          <a href="contact.html" class="btn btn--ghost btn-press" data-track="pricing-cta-consult">Consult an Expert</a>
+        </div>
+      </div>
+
+    </div><!-- /container -->
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GR Computers Project Work – End-to-end academic and enterprise technical project support in Hyderabad. Major projects, mini projects, documentation, and hardware labs." />
+  <title>Project Work | GR COMPUTERS – Hyderabad</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+
+  <style>
+    /* Project hero */
+    .project-hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-hero__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gutter);
+      align-items: center;
+      width: 100%;
+    }
+
+    .project-hero__img {
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-hero__img img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: var(--radius-2xl);
+      opacity: 0.85;
+    }
+
+    .project-hero__img::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(to top, var(--color-surface-container-lowest), transparent);
+      border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+    }
+
+    /* Specializations bento */
+    .spec-bento {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gutter);
+    }
+
+    .spec-card {
+      padding: var(--stack-lg);
+      border-radius: var(--radius-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-md);
+    }
+
+    .spec-card--wide { grid-column: span 2; }
+
+    .spec-card__icon {
+      font-size: 44px;
+      color: var(--color-secondary-container);
+    }
+
+    .spec-card__title {
+      font-family: var(--font-display);
+      font-size: var(--text-headline-md-size);
+      font-weight: 600;
+    }
+
+    .spec-card__desc {
+      color: var(--color-on-surface-variant);
+      font-size: var(--text-body-md-size);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    /* Documentation card: image + text */
+    .doc-card {
+      display: flex;
+      align-items: center;
+      gap: var(--stack-lg);
+      padding: var(--stack-lg);
+      grid-column: span 3;
+    }
+
+    .doc-card__img {
+      flex-shrink: 0;
+      width: 33%;
+      height: 128px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .doc-card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Process steps */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gutter);
+      position: relative;
+    }
+
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-md);
+      position: relative;
+    }
+
+    /* Connector line between steps */
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 64px;
+      right: calc(-1 * var(--gutter));
+      height: 1px;
+      background: linear-gradient(90deg, rgba(0,227,253,0.3), transparent);
+    }
+
+    .process-step__icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .process-step__icon {
+      font-size: 30px;
+      color: var(--color-secondary-container);
+    }
+
+    .process-step__num {
+      color: var(--color-secondary-container);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .process-step__title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .process-step__desc {
+      color: var(--color-on-surface-variant);
+      font-size: var(--text-body-md-size);
+      line-height: 1.6;
+    }
+
+    /* Benefits section */
+    .benefits-card {
+      border-radius: 40px;
+      padding: clamp(32px, 5vw, 80px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefits-card::before {
+      content: '';
+      position: absolute;
+      top: -96px;
+      right: -96px;
+      width: 256px;
+      height: 256px;
+      background: rgba(0,227,253,0.08);
+      filter: blur(80px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--section-gap);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .benefit-features {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-md);
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gutter);
+    }
+
+    .mini-stat {
+      background: var(--color-surface-container);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius-2xl);
+      padding: var(--stack-lg);
+    }
+
+    .mini-stat__value {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-secondary-container);
+      margin-bottom: 4px;
+    }
+
+    .mini-stat__label {
+      font-family: var(--font-label);
+      font-size: var(--text-label-sm-size);
+      color: var(--color-on-surface-variant);
+    }
+
+    /* Spec checklist */
+    .spec-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-sm);
+      margin-bottom: var(--stack-lg);
+    }
+
+    .spec-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-label);
+      font-size: var(--text-label-sm-size);
+      color: var(--color-secondary);
+    }
+
+    @media (max-width: 767px) {
+      .project-hero__grid { grid-template-columns: 1fr; }
+      .project-hero__img  { display: none; }
+      .spec-bento         { grid-template-columns: 1fr; }
+      .spec-card--wide    { grid-column: span 1; }
+      .doc-card           { grid-column: span 1; flex-direction: column; }
+      .doc-card__img      { width: 100%; height: 180px; }
+      .process-grid       { grid-template-columns: 1fr; }
+      .process-step::after { display: none; }
+      .benefits-grid      { grid-template-columns: 1fr; }
+      .mini-stats         { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .spec-bento      { grid-template-columns: repeat(2, 1fr); }
+      .spec-card--wide { grid-column: span 2; }
+      .doc-card        { grid-column: span 2; }
+      .process-grid    { grid-template-columns: repeat(2, 1fr); }
+      .process-step::after { display: none; }
+      .benefits-grid   { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-orb parallax-orb" style="width:500px;height:500px;top:-200px;right:-150px" aria-hidden="true"></div>
+  <div class="glow-orb parallax-orb" style="width:400px;height:400px;bottom:5%;left:-100px;background:var(--color-on-tertiary-container)" aria-hidden="true"></div>
+
+  <div id="navbar-placeholder"></div>
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="project-hero section-py" aria-labelledby="project-heading">
+      <div class="container">
+        <div class="project-hero__grid">
+          <div>
+            <div class="chip chip--cyan hero-enter" style="margin-bottom:var(--stack-md)">
+              <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">verified</span>
+              ACADEMIC EXCELLENCE
+            </div>
+
+            <h1 id="project-heading" class="text-display-2xl hero-enter hero-enter--d1" style="margin-bottom:var(--stack-md)">
+              Engineering Your <span class="text-cyan">Innovation</span>
+            </h1>
+
+            <p class="text-body-lg text-muted hero-enter hero-enter--d2" style="max-width:520px;line-height:1.7;margin-bottom:var(--stack-lg)">
+              Turn complex concepts into high-performance realities. We provide end-to-end technical support for Academic, Mini, and Major projects with professional documentation and hardware precision.
+            </p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:var(--gutter)" class="hero-enter hero-enter--d3">
+              <a href="contact.html" class="btn btn--outline btn-press" data-track="project-start">Start Your Project</a>
+              <a href="#hardware-labs" class="btn btn--ghost btn-press">View Hardware Lab</a>
+            </div>
+          </div>
+
+          <div class="project-hero__img animate-float hidden-mobile" aria-hidden="true">
+            <div class="glass-card" style="padding:var(--stack-md);border-radius:var(--radius-2xl)">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9NzTaSadkP40qat2-DwzEOgh21ZjRCgnX_B9xmlSvkmXJQZs_1qYWRl9vXr0cyq4mFTVNXA8IkzlC5v_oFtryqieGkCIgo5MCN1Ufrn8SoWyx-E7PR3CFWzVKdj4cNCGQHubFpinslna2U-ziDRLCtak2FqTPumFTbbh2ozEYWUc-qhQHtaLTJZAcjuYgKNkGRvOW_PPdtqwS7_eguzHLlR34L0SNnay6VMml1wRY8NzQ9C4fO0PldT2D8TCWPwisS0-rYkwytUOg"
+                alt="Close-up of a glowing motherboard with cyan circuit traces"
+                width="560" height="560"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specializations -->
+    <section class="section-py" style="background:rgba(11,15,16,0.6)" aria-labelledby="spec-heading">
+      <div class="container">
+        <div class="section-header fade-up">
+          <h2 id="spec-heading" class="section-header__title">Project Specializations</h2>
+          <p class="section-header__desc">Tailored solutions for every academic level and technical requirement.</p>
+        </div>
+
+        <div class="spec-bento">
+          <!-- Major Projects -->
+          <article class="glass-card spec-card spec-card--wide fade-up" aria-label="Major Projects">
+            <span class="material-symbols-outlined spec-card__icon" aria-hidden="true">terminal</span>
+            <h3 class="spec-card__title">Major Projects</h3>
+            <p class="spec-card__desc">Comprehensive end-to-end development for final year engineering students. Includes architectural design, full-stack implementation, and hardware integration.</p>
+            <ul class="spec-checklist" aria-label="Features">
+              <li class="spec-check">
+                <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">check_circle</span>IEEE Standards
+              </li>
+              <li class="spec-check">
+                <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">check_circle</span>Hardware Deployment
+              </li>
+            </ul>
+          </article>
+
+          <!-- Mini Projects -->
+          <article class="glass-card spec-card fade-up fade-up--d1" aria-label="Mini Projects">
+            <span class="material-symbols-outlined spec-card__icon" aria-hidden="true">developer_board</span>
+            <h3 class="spec-card__title">Mini Projects</h3>
+            <p class="spec-card__desc">Focused prototypes and module-based development for core learning and skill building.</p>
+          </article>
+
+          <!-- Academic Support -->
+          <article class="glass-card spec-card fade-up fade-up--d2" aria-label="Academic Support">
+            <span class="material-symbols-outlined spec-card__icon" aria-hidden="true">school</span>
+            <h3 class="spec-card__title">Academic Support</h3>
+            <p class="spec-card__desc">Expert guidance on research papers, literature reviews, and technical feasibility studies.</p>
+          </article>
+
+          <!-- Hardware Labs -->
+          <article class="glass-card spec-card fade-up" id="hardware-labs" aria-label="Hardware Labs">
+            <span class="material-symbols-outlined spec-card__icon" aria-hidden="true">memory</span>
+            <h3 class="spec-card__title">Hardware Labs</h3>
+            <p class="spec-card__desc">Custom rig building and specialized hardware configurations for computing projects.</p>
+          </article>
+
+          <!-- Documentation (wide) -->
+          <article class="glass-card doc-card fade-up fade-up--d1" aria-label="Technical Documentation">
+            <div class="doc-card__img hidden-mobile" aria-hidden="true">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGUVjS3gC2ieX2X7dhJmgpJZ0ZK6ePHsHfbhXe2MHmiSFsQUIRTb3ycqVEGFL3X_-ylcavOjqCxgT1o15gJ4cmKde-kMsqeLJJkYXYV3v6BmAsaxxQiWCWXeWqoLuKANHfdyQCZgAOD4aHo7OuyqEd2Iq0MwoEsS6zyC_8GMcy9fDPD7HvOlyowEPGlOXlZfi_S55ZSvg5xbmzj6Pb_QDSSIGVwLVQP0xr5Q5baZDjms0DT90tD32awDK2uo5ldeHUJ_fkxj178Jo"
+                alt="Technical blueprints and architectural diagrams on a dark desk"
+                width="280" height="128"
+              />
+            </div>
+            <div>
+              <h3 class="spec-card__title" style="margin-bottom:var(--stack-sm)">Technical Documentation</h3>
+              <p class="spec-card__desc">Full project reports, SRS documents, flowcharts, and system architecture diagrams conforming to university standards.</p>
+            </div>
+          </article>
+
+          <!-- Remaining single card -->
+          <article class="glass-card spec-card fade-up fade-up--d2" aria-label="Computer Engineering">
+            <span class="material-symbols-outlined spec-card__icon" aria-hidden="true">computer</span>
+            <h3 class="spec-card__title">Computer Engineering</h3>
+            <p class="spec-card__desc">Embedded systems, IoT prototyping, and specialized hardware configurations for advanced academic work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Execution Roadmap -->
+    <section class="section-py container" aria-labelledby="process-heading">
+      <div class="section-header fade-up" style="margin-bottom:var(--section-gap)">
+        <h2 id="process-heading" class="section-header__title">Execution Roadmap</h2>
+        <p class="section-header__desc">A streamlined path from your vision to a successful project defense.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step fade-up">
+          <div class="process-step__icon-box" aria-hidden="true">
+            <span class="material-symbols-outlined process-step__icon">psychology</span>
+          </div>
+          <div>
+            <p class="process-step__num">01.</p>
+            <h3 class="process-step__title">Consultation</h3>
+            <p class="process-step__desc">Concept validation and requirement gathering with our technical leads.</p>
+          </div>
+        </div>
+
+        <div class="process-step fade-up fade-up--d1">
+          <div class="process-step__icon-box" aria-hidden="true">
+            <span class="material-symbols-outlined process-step__icon">architecture</span>
+          </div>
+          <div>
+            <p class="process-step__num">02.</p>
+            <h3 class="process-step__title">Planning</h3>
+            <p class="process-step__desc">SRS documentation, technology stack finalization, and module breakdown.</p>
+          </div>
+        </div>
+
+        <div class="process-step fade-up fade-up--d2">
+          <div class="process-step__icon-box" aria-hidden="true">
+            <span class="material-symbols-outlined process-step__icon">code_blocks</span>
+          </div>
+          <div>
+            <p class="process-step__num">03.</p>
+            <h3 class="process-step__title">Development</h3>
+            <p class="process-step__desc">Agile coding phase with regular progress updates and hardware testing.</p>
+          </div>
+        </div>
+
+        <div class="process-step fade-up fade-up--d3">
+          <div class="process-step__icon-box" aria-hidden="true">
+            <span class="material-symbols-outlined process-step__icon">rocket_launch</span>
+          </div>
+          <div>
+            <p class="process-step__num">04.</p>
+            <h3 class="process-step__title">Delivery</h3>
+            <p class="process-step__desc">Full project handover including training, code, and documentation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose GR Computers (Benefits) -->
+    <section class="section-py container" aria-labelledby="benefits-heading">
+      <div class="glass-card benefits-card fade-up">
+        <div class="benefits-grid">
+          <div>
+            <h2 id="benefits-heading" class="text-headline-lg" style="margin-bottom:var(--stack-lg)">
+              Why Choose <span class="text-cyan">GR COMPUTERS?</span>
+            </h2>
+            <div class="benefit-features">
+              <div class="feature-item">
+                <div class="feature-item__icon-wrap">
+                  <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+                </div>
+                <div>
+                  <h3 class="feature-item__title">Authentic Implementation</h3>
+                  <p class="feature-item__desc">Real code and genuine hardware setups, no ready-made templates.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-item__icon-wrap">
+                  <span class="material-symbols-outlined" aria-hidden="true">co_present</span>
+                </div>
+                <div>
+                  <h3 class="feature-item__title">Defense Preparation</h3>
+                  <p class="feature-item__desc">We train you to present and explain every line of code to the jury.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-item__icon-wrap">
+                  <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+                </div>
+                <div>
+                  <h3 class="feature-item__title">Post-Project Support</h3>
+                  <p class="feature-item__desc">Assistance with viva prep and bug fixes until your submission is accepted.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <div class="mini-stat__value" data-counter="500" data-suffix="+">500+</div>
+              <div class="mini-stat__label">Successful Projects</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat__value" data-counter="98" data-suffix="%">98%</div>
+              <div class="mini-stat__label">Approval Rate</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat__value" data-counter="12" data-suffix="+">12+</div>
+              <div class="mini-stat__label">Tech Stacks</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat__value">24/7</div>
+              <div class="mini-stat__label">Hardware Access</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-py container" style="text-align:center" aria-labelledby="project-cta-heading">
+      <div class="fade-up" style="max-width:720px;margin-inline:auto">
+        <h2 id="project-cta-heading" class="text-headline-lg" style="margin-bottom:var(--stack-md)">Ready to Build the Future?</h2>
+        <p class="text-body-lg text-muted" style="margin-bottom:var(--stack-lg);line-height:1.7">
+          Contact us today for a free initial consultation on your project idea. Our engineers are ready to help you excel.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--gutter)">
+          <a href="contact.html" class="btn btn--outline btn-press" style="border-width:2px;border-radius:var(--radius-xl);padding:18px 40px" data-track="project-cta-consult">
+            Book Free Consultation
+          </a>
+          <a href="tel:09949989120" class="text-cyan arrow-link" style="font-weight:700;font-size:var(--text-body-lg-size)">
+            <span class="material-symbols-outlined" aria-hidden="true">call</span>
+            09949989120
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

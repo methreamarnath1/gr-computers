@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GR Computers Repair Services – Mission-critical laptop, desktop, printer repair, virus removal, data recovery, and component swaps in Hyderabad." />
+  <title>Repair Services | GR COMPUTERS – Hyderabad</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+
+  <style>
+    /* Repair cards grid */
+    .repair-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gutter);
+    }
+
+    .repair-type-card {
+      padding: var(--stack-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-md);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .repair-type-card__img {
+      height: 192px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .repair-type-card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+
+    .repair-type-card__img::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(to top, var(--color-surface), transparent);
+    }
+
+    .repair-type-card__label {
+      font-family: var(--font-label);
+      font-size: var(--text-label-sm-size);
+      color: var(--color-secondary-container);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .repair-type-card__title {
+      font-family: var(--font-display);
+      font-size: var(--text-headline-md-size);
+      font-weight: 600;
+    }
+
+    .repair-type-card__desc {
+      color: var(--color-on-surface-variant);
+      font-size: var(--text-body-md-size);
+      line-height: 1.6;
+    }
+
+    .repair-type-card__list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .repair-type-card__item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(224,227,229,0.7);
+      font-size: var(--text-body-md-size);
+    }
+
+    /* Triage bento grid */
+    .triage-bento {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gutter);
+      min-height: 480px;
+    }
+
+    .triage-card {
+      padding: var(--stack-lg);
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .triage-card--wide   { grid-column: span 2; }
+    .triage-card--narrow { grid-column: span 1; }
+
+    .triage-card__bg-icon {
+      position: absolute;
+      top: var(--stack-md);
+      right: var(--stack-md);
+      font-size: 48px;
+      opacity: 0.08;
+    }
+
+    .triage-card__alert {
+      position: absolute;
+      top: var(--stack-md);
+      right: var(--stack-md);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,80,80,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .triage-card__icon {
+      font-size: 52px;
+      margin-bottom: var(--stack-md);
+    }
+
+    .triage-card__title {
+      font-family: var(--font-display);
+      font-size: var(--text-body-lg-size);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .triage-card__desc {
+      color: var(--color-on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--text-label-sm-size);
+      line-height: 1.5;
+    }
+
+    /* Protocol steps */
+    .protocol-section {
+      background: var(--color-surface-container-low);
+      padding-block: var(--section-gap);
+    }
+
+    .protocol-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--stack-lg);
+      position: relative;
+    }
+
+    .protocol-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .protocol-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--stack-md);
+      position: relative;
+      z-index: 1;
+    }
+
+    .protocol-step__circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .protocol-step__circle:hover {
+      border-color: rgba(0,227,253,0.4);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .protocol-step__icon {
+      font-size: 28px;
+      color: var(--color-secondary-container);
+    }
+
+    .protocol-step__label {
+      font-weight: 700;
+      font-size: var(--text-body-md-size);
+      margin-bottom: 4px;
+    }
+
+    .protocol-step__desc {
+      font-family: var(--font-label);
+      font-size: var(--text-label-sm-size);
+      color: var(--color-on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Service Rates */
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gutter);
+    }
+
+    .rate-card {
+      padding: var(--stack-lg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rate-card--featured {
+      border-color: rgba(0,227,253,0.3);
+      background: rgba(0,227,253,0.02);
+    }
+
+    .rate-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--stack-sm);
+    }
+
+    .rate-card__title {
+      font-family: var(--font-display);
+      font-size: var(--text-headline-md-size);
+      font-weight: 600;
+    }
+
+    .rate-card__price {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      margin-bottom: var(--stack-lg);
+    }
+
+    .rate-card__currency {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-secondary-container);
+      padding-bottom: 6px;
+    }
+
+    .rate-card__amount {
+      font-size: clamp(40px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .rate-card__suffix {
+      font-size: var(--text-body-md-size);
+      color: var(--color-on-surface-variant);
+      padding-bottom: 6px;
+      margin-left: 4px;
+    }
+
+    .rate-card__features {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-md);
+      flex: 1;
+      margin-bottom: var(--stack-lg);
+    }
+
+    .rate-card__feature {
+      display: flex;
+      align-items: center;
+      gap: var(--stack-sm);
+      color: var(--color-on-surface-variant);
+    }
+
+    /* CTA banner */
+    .repair-cta {
+      background: var(--color-primary-container);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-2xl);
+      padding: clamp(32px,6vw,64px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .repair-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,227,253,0.08), transparent 60%);
+      pointer-events: none;
+    }
+
+    .repair-cta__inner {
+      display: flex;
+      gap: var(--stack-lg);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .repair-cta__badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--stack-lg);
+      margin-top: var(--stack-md);
+    }
+
+    .repair-cta__badge {
+      display: flex;
+      align-items: center;
+      gap: var(--stack-sm);
+      font-weight: 700;
+      font-size: var(--text-body-md-size);
+    }
+
+    .repair-cta__actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-md);
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 767px) {
+      .repair-cards-grid { grid-template-columns: 1fr; }
+      .triage-bento      { grid-template-columns: 1fr; min-height: unset; }
+      .triage-card--wide { grid-column: span 1; }
+      .protocol-steps    { grid-template-columns: repeat(2, 1fr); }
+      .protocol-steps::before { display: none; }
+      .rates-grid        { grid-template-columns: 1fr; }
+      .repair-cta__inner { flex-direction: column; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .repair-cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .triage-bento      { grid-template-columns: repeat(2, 1fr); min-height: unset; }
+      .triage-card--wide { grid-column: span 2; }
+      .protocol-steps    { grid-template-columns: repeat(2, 1fr); }
+      .rates-grid        { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-orb parallax-orb" style="width:300px;height:300px;top:80px;left:-80px" aria-hidden="true"></div>
+  <div class="glow-orb parallax-orb" style="width:400px;height:400px;bottom:160px;right:-80px;background:var(--color-tertiary)" aria-hidden="true"></div>
+
+  <div id="navbar-placeholder"></div>
+
+  <main id="main-content" style="padding-top:80px">
+
+    <!-- Page Hero -->
+    <section class="section-py container" aria-labelledby="repair-hero-heading">
+      <div style="max-width:720px">
+        <h1 id="repair-hero-heading" class="text-display-2xl hero-enter" style="line-height:1.05;margin-bottom:var(--stack-md)">
+          Mission Critical <span class="text-cyan">Repairs.</span>
+        </h1>
+        <p class="text-body-lg text-muted hero-enter hero-enter--d1" style="line-height:1.7;margin-bottom:var(--stack-lg)">
+          Whether it's a cracked liquid crystal display or a corrupted server database, we restore your digital life with surgical precision and industrial-grade hardware.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--stack-md)" class="hero-enter hero-enter--d2">
+          <a href="contact.html" class="btn btn--outline btn-press" data-track="repair-book-priority">
+            <span class="material-symbols-outlined icon" aria-hidden="true">rocket_launch</span>
+            Book Priority Service
+          </a>
+          <a href="#rates" class="btn btn--ghost btn-press">View Diagnostic Rates</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repair Type Cards -->
+    <section class="container" style="margin-bottom:var(--section-gap)" aria-labelledby="repair-types-heading">
+      <h2 id="repair-types-heading" class="visually-hidden">Types of Repair Services</h2>
+      <div class="repair-cards-grid">
+
+        <article class="glass-card repair-type-card fade-up" aria-label="Laptop Restoration">
+          <div class="repair-type-card__img">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZw2zgbM2bibDUA6Va-oEa-irz03UGjJdO7XRe2MP8V2RqCUHX_ZmnrKSm2tj12uISutyKaNUa4tlyfz2JEj4_h3JtpalHo-v_rPbLsxtnSNziJivKeiV26zdJF2qf5C7Oeh4m7EaAG6T0f6yVni7c0cqsl0LsjBlPUMtM8UZPRdTOqFEG5Y27z7Rhu7XsllZszlBIte05mImbM-rMF7QgO5MhgT99MdsBZoJAxRU1JV30KnXSzj0h_2XrFwELWTVyhSnWNcSoE1M"
+              alt="Technician repairing a laptop motherboard with precision tools"
+              width="400" height="192"
+            />
+          </div>
+          <p class="repair-type-card__label">Mobile Computing</p>
+          <h3 class="repair-type-card__title">Laptop Restoration</h3>
+          <p class="repair-type-card__desc">Complete hardware revival including motherboard micro-soldering, hinge reconstruction, and thermal paste re-application.</p>
+          <ul class="repair-type-card__list" aria-label="Included services">
+            <li class="repair-type-card__item">
+              <span class="material-symbols-outlined" style="font-size:16px;color:var(--color-secondary-container)" aria-hidden="true">check_circle</span>
+              Keyboard Replacement
+            </li>
+            <li class="repair-type-card__item">
+              <span class="material-symbols-outlined" style="font-size:16px;color:var(--color-secondary-container)" aria-hidden="true">check_circle</span>
+              Screen Panel Swap
+            </li>
+          </ul>
+        </article>
+
+        <article class="glass-card repair-type-card fade-up fade-up--d1" style="border-color:rgba(0,227,253,0.2)" aria-label="High Performance PC repair">
+          <div class="repair-type-card__img">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7iqpi6LEv_jwcyllUAm7xF76VcgeNiPL48fzx0kdwdFZpfqgIb11WQ7gKJyaua9SGgKEMRxLXoc_ttbJwijcVoSx_Zghf7Q80tF-9IAK89jcSo8vuu0N4orR8XUDWL1dpYG9VANlhIUPIDYiIAGGAE3aqrqUiEdfAfidHNSHJ9jxQWlRg_bNk9wyH-bNBadx1Gf43sT2UZ1IMO6oeq8lXROGCgSmS89uE6MKM8g2afuiJQsXz5Inz1WgQthBgpAKAvrvJoQwl6Dc"
+              alt="Custom-built desktop PC with cyan liquid cooling system"
+              width="400" height="192"
+            />
+          </div>
+          <p class="repair-type-card__label">Workstations</p>
+          <h3 class="repair-type-card__title">High-Performance PC</h3>
+          <p class="repair-type-card__desc">Expert diagnosis for custom gaming rigs and enterprise workstations. We specialize in liquid cooling and overclocking stability.</p>
+          <ul class="repair-type-card__list" aria-label="Included services">
+            <li class="repair-type-card__item">
+              <span class="material-symbols-outlined" style="font-size:16px;color:var(--color-secondary-container)" aria-hidden="true">check_circle</span>
+              GPU Repair &amp; Thermal Mods
+            </li>
+            <li class="repair-type-card__item">
+              <span class="material-symbols-outlined" style="font-size:16px;color:var(--color-secondary-container)" aria-hidden="true">check_circle</span>
+              PSU Safety Diagnostics
+            </li>
+          </ul>
+        </article>
+
+        <article class="glass-card repair-type-card fade-up fade-up--d2" aria-label="Printer Engineering service">
+          <div class="repair-type-card__img">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ9NTfWpAWGSzFzluNZ0vmh_Bq8pRI_Isk1HfC5Q3K9iU_6hB87objeovy3EORymUVLe9GwNbmEA-5Vg3I_S0vGknf7oNB0IUWpk1rPUdXeE_Wk9T7jgr_0MO25wGRNiqL76pIt5q3a5OQG9AH2r1AJrRW_g1CT_uoVX9JW0AB7Ta9f9eS6NAhWyU_UffJJ1FW427PV1mktTBSr0e3rupGDSUwJzpUa4PMK7VeBdC98wXuUDHqyl-vhqBqKstRUDJvP1jzUKQFtAI"
+              alt="Industrial printer with internal components visible"
+              width="400" height="192"
+            />
+          </div>
+          <p class="repair-type-card__label">Office Hardware</p>
+          <h3 class="repair-type-card__title">Printer Engineering</h3>
+          <p class="repair-type-card__desc">Mechanical overhauls for LaserJet, OfficeJet, and Wide-Format printers. From paper jams to logic board failures.</p>
+          <ul class="repair-type-card__list" aria-label="Included services">
+            <li class="repair-type-card__item">
+              <span class="material-symbols-outlined" style="font-size:16px;color:var(--color-secondary-container)" aria-hidden="true">check_circle</span>
+              Roller &amp; Fuser Overhaul
+            </li>
+            <li class="repair-type-card__item">
+              <span class="material-symbols-outlined" style="font-size:16px;color:var(--color-secondary-container)" aria-hidden="true">check_circle</span>
+              Firmware &amp; Driver Support
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Triage -->
+    <section class="container" style="margin-bottom:var(--section-gap)" aria-labelledby="triage-heading">
+      <div style="margin-bottom:var(--stack-lg)" class="fade-up">
+        <h2 id="triage-heading" class="text-headline-lg" style="margin-bottom:var(--stack-sm)">
+          Technical <span class="text-cyan">Triage.</span>
+        </h2>
+        <p class="text-muted" style="max-width:520px;line-height:1.6">Common failure points we resolve daily in our Hyderabad lab.</p>
+      </div>
+
+      <div class="triage-bento">
+        <!-- Virus & Ransomware (wide) -->
+        <div class="glass-card triage-card triage-card--wide fade-up" aria-label="Virus and Ransomware removal">
+          <div class="triage-card__alert" aria-label="Priority alert">
+            <span class="material-symbols-outlined" style="color:var(--color-error);font-size:20px" aria-hidden="true">priority_high</span>
+          </div>
+          <span class="material-symbols-outlined triage-card__icon" style="color:var(--color-error);opacity:0.6" aria-hidden="true">pest_control</span>
+          <h3 class="triage-card__title">Virus &amp; Ransomware</h3>
+          <p class="triage-card__desc">Deep-level kernel cleaning and encrypted data recovery solutions.</p>
+        </div>
+
+        <!-- Liquid Damage -->
+        <div class="glass-card triage-card triage-card--narrow fade-up fade-up--d1" style="text-align:center;justify-content:center;align-items:center" aria-label="Liquid damage repair">
+          <span class="material-symbols-outlined triage-card__icon text-cyan" aria-hidden="true">water_drop</span>
+          <h3 class="triage-card__title">Liquid Damage</h3>
+          <p class="triage-card__desc">Ultrasonic cleaning for spill-damaged boards.</p>
+        </div>
+
+        <!-- System Lag -->
+        <div class="glass-card triage-card triage-card--narrow fade-up fade-up--d2" style="text-align:center;justify-content:center;align-items:center" aria-label="System lag and performance fix">
+          <span class="material-symbols-outlined triage-card__icon text-cyan" aria-hidden="true">speed</span>
+          <h3 class="triage-card__title">System Lag</h3>
+          <p class="triage-card__desc">NVMe upgrades and OS optimization cycles.</p>
+        </div>
+
+        <!-- Blue Screen -->
+        <div class="glass-card triage-card triage-card--wide fade-up" style="flex-direction:row;align-items:center;gap:var(--stack-md);justify-content:flex-start;background:linear-gradient(135deg,rgba(0,227,253,0.04),transparent)" aria-label="Blue screen fix">
+          <div style="flex:1">
+            <h3 class="triage-card__title">Blue Screen Fix</h3>
+            <p class="triage-card__desc">BSOD debugging and hardware compatibility audits.</p>
+          </div>
+          <span class="material-symbols-outlined" style="font-size:72px;opacity:0.08" aria-hidden="true">terminal</span>
+        </div>
+
+        <!-- Data Recovery -->
+        <div class="glass-card triage-card triage-card--wide fade-up fade-up--d1" style="flex-direction:row;align-items:center;gap:var(--stack-md);justify-content:flex-end" aria-label="Data recovery service">
+          <span class="material-symbols-outlined" style="font-size:72px;opacity:0.08" aria-hidden="true">key</span>
+          <div style="flex:1">
+            <h3 class="triage-card__title">Data Recovery</h3>
+            <p class="triage-card__desc">Critical file retrieval from dead HDDs and SSDs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repair Protocol -->
+    <section class="protocol-section" aria-labelledby="protocol-heading">
+      <div class="container">
+        <div class="section-header fade-up">
+          <h2 id="protocol-heading" class="section-header__title">
+            Our <span class="text-cyan">Protocol.</span>
+          </h2>
+          <p class="section-header__desc">A streamlined workflow from drop-off to delivery.</p>
+        </div>
+
+        <div class="protocol-steps">
+          <div class="protocol-step fade-up">
+            <div class="protocol-step__circle">
+              <span class="material-symbols-outlined protocol-step__icon" aria-hidden="true">point_of_sale</span>
+            </div>
+            <div>
+              <p class="protocol-step__label">1. Intake</p>
+              <p class="protocol-step__desc">Device registration and initial symptom logging.</p>
+            </div>
+          </div>
+          <div class="protocol-step fade-up fade-up--d1">
+            <div class="protocol-step__circle">
+              <span class="material-symbols-outlined protocol-step__icon" aria-hidden="true">biotech</span>
+            </div>
+            <div>
+              <p class="protocol-step__label">2. Diagnostics</p>
+              <p class="protocol-step__desc">Deep hardware scan to pinpoint the root cause.</p>
+            </div>
+          </div>
+          <div class="protocol-step fade-up fade-up--d2">
+            <div class="protocol-step__circle">
+              <span class="material-symbols-outlined protocol-step__icon" aria-hidden="true">settings_suggest</span>
+            </div>
+            <div>
+              <p class="protocol-step__label">3. Restoration</p>
+              <p class="protocol-step__desc">Precision repair using genuine OEM components.</p>
+            </div>
+          </div>
+          <div class="protocol-step fade-up fade-up--d3">
+            <div class="protocol-step__circle">
+              <span class="material-symbols-outlined protocol-step__icon" aria-hidden="true">task_alt</span>
+            </div>
+            <div>
+              <p class="protocol-step__label">4. Quality QC</p>
+              <p class="protocol-step__desc">Stress testing and final security verification.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Rates -->
+    <section class="section-py container" id="rates" aria-labelledby="rates-heading">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:var(--stack-md);margin-bottom:var(--stack-lg)" class="fade-up">
+        <div>
+          <h2 id="rates-heading" class="text-headline-lg" style="margin-bottom:4px">
+            Service <span class="text-cyan">Rates.</span>
+          </h2>
+          <p class="text-muted">Transparent pricing for premium technical labor.</p>
+        </div>
+        <div style="background:var(--color-surface-container);padding:8px;border-radius:var(--radius-md);border:1px solid rgba(255,255,255,0.05);display:flex" role="group" aria-label="Rate type selector">
+          <button class="btn" style="background:var(--color-secondary-container);color:var(--color-on-secondary-container);padding:8px 16px;border-radius:var(--radius-sm);font-size:13px" aria-pressed="true">Standard</button>
+          <button class="btn text-muted" style="padding:8px 16px;font-size:13px" aria-pressed="false">Enterprise</button>
+        </div>
+      </div>
+
+      <div class="rates-grid">
+        <!-- Basic Diagnostic -->
+        <article class="glass-card rate-card fade-up" aria-label="Basic Diagnostic pricing">
+          <h3 class="rate-card__title" style="margin-bottom:var(--stack-sm)">Basic Diagnostic</h3>
+          <div class="rate-card__price">
+            <span class="rate-card__currency" aria-hidden="true">₹</span>
+            <span class="rate-card__amount">499</span>
+          </div>
+          <ul class="rate-card__features" aria-label="Included services">
+            <li class="rate-card__feature">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--color-secondary-container)" aria-hidden="true">check</span>
+              Full Hardware Scan
+            </li>
+            <li class="rate-card__feature">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--color-secondary-container)" aria-hidden="true">check</span>
+              Software Health Audit
+            </li>
+            <li class="rate-card__feature">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--color-secondary-container)" aria-hidden="true">check</span>
+              Repair Cost Estimate
+            </li>
+          </ul>
+          <a href="contact.html" class="btn btn--ghost btn--full btn-press" data-track="rate-diagnostic">Start Checkup</a>
+        </article>
+
+        <!-- General Service (featured) -->
+        <article class="glass-card rate-card rate-card--featured fade-up fade-up--d1" aria-label="General Service pricing – Most Popular">
+          <div class="rate-card__header">
+            <h3 class="rate-card__title">General Service</h3>
+            <span class="chip chip--cyan" style="font-size:10px;padding:2px 8px">Most Popular</span>
+          </div>
+          <div class="rate-card__price">
+            <span class="rate-card__currency" aria-hidden="true">₹</span>
+            <span class="rate-card__amount">1499</span>
+          </div>
+          <ul class="rate-card__features" aria-label="Included services">
+            <li class="rate-card__feature">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--color-secondary-container)" aria-hidden="true">check</span>
+              Deep Physical Cleaning
+            </li>
+            <li class="rate-card__feature">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--color-secondary-container)" aria-hidden="true">check</span>
+              OS Reinstallation / Patch
+            </li>
+            <li class="rate-card__feature">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--color-secondary-container)" aria-hidden="true">check</span>
+              Thermal Management
+            </li>
+            <li class="rate-card__feature">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--color-secondary-container)" aria-hidden="true">check</span>
+              Malware Neutralization
+            </li>
+          </ul>
+          <a href="contact.html" class="btn btn--primary btn--full btn-press" data-track="rate-general">Book General Service</a>
+        </article>
+
+        <!-- Component Swap -->
+        <article class="glass-card rate-card fade-up fade-up--d2" aria-label="Component Swap pricing">
+          <h3 class="rate-card__title" style="margin-bottom:var(--stack-sm)">Component Swap</h3>
+          <div class="rate-card__price">
+            <span class="rate-card__currency" aria-hidden="true">₹</span>
+            <span class="rate-card__amount">999</span>
+            <span class="rate-card__suffix">+ Parts</span>
+          </div>
+          <ul class="rate-card__features" aria-label="Included services">
+            <li class="rate-card__feature">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--color-secondary-container)" aria-hidden="true">check</span>
+              Panel/Keyboard Fitting
+            </li>
+            <li class="rate-card__feature">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--color-secondary-container)" aria-hidden="true">check</span>
+              RAM/SSD Installation
+            </li>
+            <li class="rate-card__feature">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--color-secondary-container)" aria-hidden="true">check</span>
+              Motherboard Placement
+            </li>
+          </ul>
+          <a href="contact.html" class="btn btn--ghost btn--full btn-press" data-track="rate-component">Request Quote</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container" style="padding-bottom:var(--section-gap)" aria-labelledby="repair-cta-heading">
+      <div class="repair-cta fade-up">
+        <div class="repair-cta__inner">
+          <div style="flex:1;min-width:280px">
+            <h2 id="repair-cta-heading" class="text-headline-lg" style="margin-bottom:var(--stack-sm)">
+              Ready for <span class="text-cyan">Peak Performance?</span>
+            </h2>
+            <p class="text-muted text-body-lg" style="margin-bottom:var(--stack-md);line-height:1.7">
+              Don't let technical debt slow you down. Visit our flagship lab in Hyderabad or request a pickup for your hardware today.
+            </p>
+            <div class="repair-cta__badges">
+              <div class="repair-cta__badge">
+                <span class="material-symbols-outlined text-cyan" aria-hidden="true">verified</span>
+                90-Day Warranty
+              </div>
+              <div class="repair-cta__badge">
+                <span class="material-symbols-outlined text-cyan" aria-hidden="true">history</span>
+                Same Day Turnaround
+              </div>
+            </div>
+          </div>
+
+          <div class="repair-cta__actions">
+            <a href="contact.html" class="btn btn--primary btn-press" style="border-radius:var(--radius-full);padding:18px 48px" data-track="repair-cta-schedule">
+              Schedule Repair Now
+            </a>
+            <a href="https://maps.google.com/?q=Kattedan+Hyderabad" target="_blank" rel="noopener"
+               class="text-muted" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;transition:color 0.2s ease">
+              <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">map</span>
+              Find our Service Center
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <style>
+    .visually-hidden { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+  </style>
+</body>
+</html>

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GR Computers – Complete computer solutions in Hyderabad. Expert hardware repairs, custom builds, software services, data recovery and more." />
+  <meta name="theme-color" content="#101415" />
+  <title>GR COMPUTERS | Complete Computer Solutions – Hyderabad</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+
+  <!-- Page-specific overrides -->
+  <style>
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero__content {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--margin-x);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gutter);
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(0, 227, 253, 0.1);
+      border: 1px solid rgba(0, 227, 253, 0.3);
+      border-radius: var(--radius-full);
+      margin-bottom: var(--stack-md);
+    }
+
+    .hero__badge-text {
+      font-family: var(--font-label);
+      font-size: var(--text-label-sm-size);
+      color: var(--color-secondary-container);
+      letter-spacing: 0.05em;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.5vw, 68px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: var(--stack-md);
+    }
+
+    .hero__desc {
+      color: var(--color-on-surface-variant);
+      font-size: var(--text-body-lg-size);
+      line-height: 1.6;
+      margin-bottom: var(--stack-lg);
+      max-width: 520px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--stack-md);
+    }
+
+    .hero__visual {
+      position: relative;
+    }
+
+    .hero__img {
+      border-radius: var(--radius-2xl);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    .hero__badge-card {
+      position: absolute;
+      top: -32px;
+      right: -32px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 20px 24px;
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 10;
+    }
+
+    .hero__badge-value {
+      color: var(--color-secondary-container);
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .hero__badge-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      color: var(--color-on-surface-variant);
+      letter-spacing: 0.08em;
+    }
+
+    /* Stats section */
+    .stats-section {
+      background: var(--color-primary-container);
+      padding-block: var(--section-gap);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gutter);
+      text-align: center;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--margin-x);
+    }
+
+    /* Why Choose Us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--section-gap);
+      align-items: center;
+    }
+
+    .why-features {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stack-md);
+    }
+
+    .why-img {
+      position: relative;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .why-img img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      opacity: 0.65;
+    }
+
+    .why-img__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--color-surface), transparent 60%);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gutter);
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--section-gap);
+    }
+
+    .faq-highlight {
+      border-left: 4px solid var(--color-secondary-container);
+      padding: var(--stack-md) var(--stack-lg);
+    }
+
+    /* Location CTA */
+    .location-cta {
+      display: flex;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    }
+
+    .location-cta__map {
+      flex: 1;
+      min-height: 360px;
+      position: relative;
+      background: var(--color-surface-container-high);
+      overflow: hidden;
+    }
+
+    .location-cta__map img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1);
+      opacity: 0.5;
+      transition: all 0.7s ease;
+    }
+
+    .location-cta__map:hover img {
+      filter: grayscale(0);
+      opacity: 0.9;
+    }
+
+    .location-cta__pin {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-secondary-container);
+      color: var(--color-on-secondary-container);
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      white-space: nowrap;
+    }
+
+    .location-cta__info {
+      flex: 1;
+      padding: clamp(32px, 5vw, 64px);
+      background: linear-gradient(135deg, var(--color-primary-container), var(--color-surface));
+    }
+
+    .location-cta__title {
+      font-family: var(--font-display);
+      font-size: var(--text-headline-lg-size);
+      font-weight: 700;
+      letter-spacing: var(--text-headline-lg-track);
+      margin-bottom: var(--stack-lg);
+    }
+
+    .location-cta__details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .location-cta__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--stack-md);
+    }
+
+    /* Mobile: hero single col */
+    @media (max-width: 767px) {
+      .hero__content { grid-template-columns: 1fr; }
+      .hero__visual  { display: none; }
+      .hero__desc    { max-width: 100%; }
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-grid    { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .why-grid      { grid-template-columns: 1fr; }
+      .why-img       { display: none; }
+      .faq-grid      { grid-template-columns: 1fr; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .hero__content    { gap: 32px; }
+      .services-grid    { grid-template-columns: repeat(2, 1fr); }
+      .why-grid         { gap: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Atmospheric Background Orbs -->
+  <div class="glow-orb glow-orb--hero-tl parallax-orb" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb--hero-br parallax-orb" aria-hidden="true"></div>
+
+  <!-- Navbar (injected by components.js) -->
+  <div id="navbar-placeholder"></div>
+
+  <main id="main-content">
+
+    <!-- =====================================================
+         HERO SECTION
+    ====================================================== -->
+    <section class="hero bg-dot-grid" aria-labelledby="hero-heading">
+      <!-- Hero glow blobs -->
+      <div class="hero-glow" style="width:400px;height:400px;top:25%;left:-80px;" aria-hidden="true"></div>
+      <div class="hero-glow" style="width:320px;height:320px;bottom:20%;right:-60px;" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <!-- Text -->
+        <div>
+          <div class="hero__badge hero-enter" aria-label="Status: 24/7 support available">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="hero__badge-text">24/7 SUPPORT AVAILABLE</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero__title hero-enter hero-enter--d1">
+            Complete <span class="text-cyan">Computer</span> Solutions
+          </h1>
+
+          <p class="hero__desc hero-enter hero-enter--d2">
+            Experience elite hardware repairs, custom liquid-cooled builds, and mission-critical enterprise support. Your high-performance tech deserves a high-performance partner.
+          </p>
+
+          <div class="hero__actions hero-enter hero-enter--d3">
+            <a href="tel:09949989120"
+               class="btn btn--primary btn-press"
+               data-track="hero-book-repair">
+              <span class="material-symbols-outlined icon" aria-hidden="true">call</span>
+              BOOK REPAIR
+            </a>
+            <a href="https://wa.me/919949989120"
+               class="btn btn--ghost btn-press"
+               rel="noopener"
+               data-track="hero-whatsapp">
+              <span class="material-symbols-outlined icon" aria-hidden="true">chat</span>
+              WHATSAPP US
+            </a>
+          </div>
+        </div>
+
+        <!-- Visual -->
+        <div class="hero__visual animate-float" aria-hidden="true">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-bPRi_xdvIfOE-9YcnMn-7I9Ka5U-HhvIL5cWVZ6w85PY6DCBwqikxKjfOLiNfUQaUGlREq9HAhk4mUyBjAUCvGfXWOYVLaW5DZxg8H6UH023ntq7yEQji7Zciv5Phy7GQUvMEmhegjQs8L0SPitkRPlBjZ8tlNm7ebrrh_ZTqDAUv0xLz5lbHuDRKaujp-IY37fyHiD7SHs3lrzllsKVO00m91WUPySeqXOJaf_zfyTPe62pEWhruBudRUjyhzWxsk3LXGuE2lk"
+            alt="High-end liquid-cooled custom PC build with cyan lighting"
+            class="hero__img"
+            width="640"
+            height="480"
+          />
+          <div class="hero__badge-card">
+            <span class="hero__badge-value">100%</span>
+            <span class="hero__badge-label">SUCCESS RATE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SERVICES SECTION
+    ====================================================== -->
+    <section class="section-py container" id="services" aria-labelledby="services-heading">
+      <div class="section-header fade-up">
+        <p class="section-header__label">What We Do</p>
+        <h2 id="services-heading" class="section-header__title">Precision Services</h2>
+        <p class="section-header__desc">From chip-level repairs to complex server deployments, we handle every byte with expert care.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <article class="glass-card service-card fade-up" aria-label="Computer Repair service">
+          <span class="material-symbols-outlined service-card__icon" aria-hidden="true">laptop_mac</span>
+          <h3 class="service-card__title">Computer Repair</h3>
+          <p class="service-card__body">Expert diagnosis and repair for all major brands. Screen replacement, keyboard fixes, and board-level micro-soldering.</p>
+          <a href="repair-services.html" class="service-card__link arrow-link text-cyan">
+            Learn More
+            <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="glass-card service-card fade-up fade-up--d1" aria-label="Software Solutions service">
+          <span class="material-symbols-outlined service-card__icon" aria-hidden="true">settings_suggest</span>
+          <h3 class="service-card__title">Software Solutions</h3>
+          <p class="service-card__body">OS installations, virus removal, driver optimization, and critical system troubleshooting for peak performance.</p>
+          <a href="services.html#software" class="service-card__link arrow-link text-cyan">
+            Learn More
+            <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="glass-card service-card fade-up fade-up--d2" aria-label="Hardware Upgrades service">
+          <span class="material-symbols-outlined service-card__icon" aria-hidden="true">memory</span>
+          <h3 class="service-card__title">Hardware Upgrades</h3>
+          <p class="service-card__body">Boost speed with NVMe SSDs, RAM upgrades, and high-performance GPU installations tailored to your needs.</p>
+          <a href="services.html#hardware" class="service-card__link arrow-link text-cyan">
+            Learn More
+            <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="glass-card service-card fade-up" aria-label="Printer Services">
+          <span class="material-symbols-outlined service-card__icon" aria-hidden="true">print</span>
+          <h3 class="service-card__title">Printer Services</h3>
+          <p class="service-card__body">Full maintenance for laser and inkjet printers. Toner refills, roller cleaning, and network connectivity setup.</p>
+          <a href="services.html#printer" class="service-card__link arrow-link text-cyan">
+            Learn More
+            <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="glass-card service-card fade-up fade-up--d1" aria-label="Data Recovery service">
+          <span class="material-symbols-outlined service-card__icon" aria-hidden="true">database</span>
+          <h3 class="service-card__title">Data Recovery</h3>
+          <p class="service-card__body">Recover precious photos and critical documents from failed hard drives and corrupted flash storage devices.</p>
+          <a href="services.html#data" class="service-card__link arrow-link text-cyan">
+            Learn More
+            <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="glass-card service-card fade-up fade-up--d2" aria-label="Project Work service">
+          <span class="material-symbols-outlined service-card__icon" aria-hidden="true">terminal</span>
+          <h3 class="service-card__title">Project Work</h3>
+          <p class="service-card__body">Custom gaming rigs, server room setups, and complete IT infrastructure planning for businesses and institutions.</p>
+          <a href="project-work.html" class="service-card__link arrow-link text-cyan">
+            Learn More
+            <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STATISTICS SECTION
+    ====================================================== -->
+    <section class="stats-section" aria-labelledby="stats-heading">
+      <h2 id="stats-heading" class="visually-hidden">GR Computers by the numbers</h2>
+      <div class="stats-grid">
+        <div class="stat-item fade-up">
+          <div class="stat-item__value" data-counter="15000" data-suffix="k+">15k+</div>
+          <div class="stat-item__label">Systems Repaired</div>
+        </div>
+        <div class="stat-item fade-up fade-up--d1">
+          <div class="stat-item__value" data-counter="8000" data-suffix="k+">8k+</div>
+          <div class="stat-item__label">Happy Clients</div>
+        </div>
+        <div class="stat-item fade-up fade-up--d2">
+          <div class="stat-item__value" data-counter="12" data-suffix="+">12+</div>
+          <div class="stat-item__label">Years Experience</div>
+        </div>
+        <div class="stat-item fade-up fade-up--d3">
+          <div class="stat-item__value" data-counter="4.9" data-suffix="">4.9</div>
+          <div class="stat-item__label">Avg Rating</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         WHY CHOOSE US
+    ====================================================== -->
+    <section class="section-py container" aria-labelledby="why-heading">
+      <div class="why-grid">
+        <div class="fade-up">
+          <h2 id="why-heading" class="text-headline-lg" style="margin-bottom:var(--stack-lg)">Built on Technical Integrity</h2>
+          <div class="why-features">
+            <div class="feature-item">
+              <div class="feature-item__icon-wrap">
+                <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+              </div>
+              <div>
+                <h3 class="feature-item__title">Genuine Parts Only</h3>
+                <p class="feature-item__desc">We never compromise on quality. Every replacement part is sourced from certified suppliers.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-item__icon-wrap">
+                <span class="material-symbols-outlined" aria-hidden="true">speed</span>
+              </div>
+              <div>
+                <h3 class="feature-item__title">Express Turnaround</h3>
+                <p class="feature-item__desc">Most repairs are completed within 24–48 hours. We value your uptime as much as you do.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-item__icon-wrap">
+                <span class="material-symbols-outlined" aria-hidden="true">handshake</span>
+              </div>
+              <div>
+                <h3 class="feature-item__title">Transparent Pricing</h3>
+                <p class="feature-item__desc">No hidden fees. Full diagnostic reports and quote approvals before any work begins.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="why-img fade-up fade-up--d2 hidden-mobile" aria-hidden="true">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-Da5c01cLu-BDvtr9V7uWPSqUsevZeyMd8Lt8_H0pPKBnQbuJAfnR5QPNGdODvry7ju--eMZdDGQPoi-FhEEm72Tc8udl0ECqt-YX44Pp3Hc9QDZdWUZHTPW9KKkVddtt1LfGDYiwIZ2cPfwmbvmGLfxikJWOJB0NI39XJ_OIKndy2UnqjoSjpOSiuyLn0tyANjcl_W-XYojHS4A9PS5b20mlCO6x3c9EqlLdsS3gKfnjfWZMZc_3Q_C-uedI8ePqujujCHqZdrs"
+            alt="Professional data center server racks with cyan lighting"
+            width="600"
+            height="500"
+          />
+          <div class="why-img__overlay"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PRICING PREVIEW
+    ====================================================== -->
+    <section class="section-py container" id="pricing" aria-labelledby="pricing-heading">
+      <div class="section-header fade-up">
+        <p class="section-header__label">Transparent Costs</p>
+        <h2 id="pricing-heading" class="section-header__title">Service Estimates</h2>
+        <p class="section-header__desc">Transparent starting prices for common technical services.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)" class="pricing-preview-grid">
+
+        <!-- Plan 1 -->
+        <article class="glass-card pricing-card fade-up" aria-label="Software Fix pricing">
+          <p class="pricing-card__label">Diagnostic</p>
+          <h3 class="pricing-card__title">Software Fix</h3>
+          <div class="pricing-card__price">
+            ₹499<span class="pricing-card__price-suffix">/onwards</span>
+          </div>
+          <ul class="pricing-card__features" aria-label="Plan features">
+            <li class="pricing-card__feature">
+              <span class="material-symbols-outlined icon" aria-hidden="true">check</span>OS Optimization
+            </li>
+            <li class="pricing-card__feature">
+              <span class="material-symbols-outlined icon" aria-hidden="true">check</span>Virus Removal
+            </li>
+            <li class="pricing-card__feature">
+              <span class="material-symbols-outlined icon" aria-hidden="true">check</span>Driver Updates
+            </li>
+          </ul>
+          <a href="pricing.html" class="btn btn--outline btn--full btn-press">View Pricing</a>
+        </article>
+
+        <!-- Plan 2 (featured) -->
+        <article class="glass-card pricing-card pricing-card--featured fade-up fade-up--d1" aria-label="Hardware Upgrade pricing – Most Popular">
+          <div class="pricing-card__badge" aria-label="Most popular plan">MOST POPULAR</div>
+          <p class="pricing-card__label">Performance</p>
+          <h3 class="pricing-card__title">Hardware Upgrade</h3>
+          <div class="pricing-card__price">
+            ₹999<span class="pricing-card__price-suffix">/onwards</span>
+          </div>
+          <ul class="pricing-card__features" aria-label="Plan features">
+            <li class="pricing-card__feature">
+              <span class="material-symbols-outlined icon" aria-hidden="true">check</span>RAM Installation
+            </li>
+            <li class="pricing-card__feature">
+              <span class="material-symbols-outlined icon" aria-hidden="true">check</span>SSD Migration
+            </li>
+            <li class="pricing-card__feature">
+              <span class="material-symbols-outlined icon" aria-hidden="true">check</span>Deep Dust Cleaning
+            </li>
+          </ul>
+          <a href="pricing.html" class="btn btn--primary btn--full btn-press">View Pricing</a>
+        </article>
+
+        <!-- Plan 3 -->
+        <article class="glass-card pricing-card fade-up fade-up--d2" aria-label="Data Recovery pricing">
+          <p class="pricing-card__label">Critical</p>
+          <h3 class="pricing-card__title">Data Recovery</h3>
+          <div class="pricing-card__price">
+            ₹1,499<span class="pricing-card__price-suffix">/onwards</span>
+          </div>
+          <ul class="pricing-card__features" aria-label="Plan features">
+            <li class="pricing-card__feature">
+              <span class="material-symbols-outlined icon" aria-hidden="true">check</span>Drive Analysis
+            </li>
+            <li class="pricing-card__feature">
+              <span class="material-symbols-outlined icon" aria-hidden="true">check</span>File Extraction
+            </li>
+            <li class="pricing-card__feature">
+              <span class="material-symbols-outlined icon" aria-hidden="true">check</span>Format &amp; Fix
+            </li>
+          </ul>
+          <a href="pricing.html" class="btn btn--outline btn--full btn-press">View Pricing</a>
+        </article>
+      </div>
+
+      <style>
+        @media (max-width: 767px) { .pricing-preview-grid { grid-template-columns: 1fr !important; } }
+        @media (min-width: 768px) and (max-width: 1023px) { .pricing-preview-grid { grid-template-columns: repeat(2,1fr) !important; } }
+      </style>
+    </section>
+
+    <!-- =====================================================
+         FAQ SECTION
+    ====================================================== -->
+    <section class="section-py container" aria-labelledby="faq-heading">
+      <div class="faq-grid">
+        <!-- Left -->
+        <div class="fade-up">
+          <h2 id="faq-heading" class="text-headline-lg" style="margin-bottom:var(--stack-md)">Common Inquiries</h2>
+          <p class="text-muted" style="margin-bottom:var(--stack-lg);line-height:1.6">Have questions? We have technical answers. If you don't find what you're looking for, contact us.</p>
+
+          <div class="glass-card faq-highlight" style="border-radius:var(--radius-md)">
+            <p class="feature-item__title" style="margin-bottom:8px">Need an on-site visit?</p>
+            <p class="text-muted">We offer door-step service for businesses and residential clients within Hyderabad limits.</p>
+          </div>
+        </div>
+
+        <!-- Right: Accordion -->
+        <div style="display:flex;flex-direction:column;gap:var(--stack-md)" class="fade-up fade-up--d2">
+
+          <details class="glass-card faq-item" style="border-radius:var(--radius-md)">
+            <summary>
+              How long does a typical repair take?
+              <span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="faq-item__answer">Most software issues and component replacements are done same-day. Complex board repairs usually take 2–3 business days.</p>
+          </details>
+
+          <details class="glass-card faq-item" style="border-radius:var(--radius-md)">
+            <summary>
+              Do you provide warranty on repairs?
+              <span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="faq-item__answer">Yes, we provide a 30-day service warranty and manufacturer warranty on all new hardware components installed.</p>
+          </details>
+
+          <details class="glass-card faq-item" style="border-radius:var(--radius-md)">
+            <summary>
+              Can you recover data from a dead HDD?
+              <span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="faq-item__answer">We have professional data recovery tools that can retrieve data from most hardware failures. Success rates depend on the extent of platter damage.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         LOCATION & CONTACT CTA
+    ====================================================== -->
+    <section class="section-py container" aria-labelledby="location-heading">
+      <div class="glass-card location-cta fade-up">
+        <!-- Map -->
+        <div class="location-cta__map" data-map-hover aria-label="Map showing GR Computers location in Kattedan, Hyderabad">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfnz3T_aW1AttUVqqYTuW3qlRDX9Qfp8LGM7zHJu_rakJEIbcVRztIM78cbx32-12vtNClhRSc6_fAoIJhK8OGItdUUv9PdILv4-DIN6YDRhVjrQ2M4KxDua5XsnzC9fCMiUTBRjOyLf43fPcilQTqf3u7Z7IKJTmOsDDaxneWvnigm2cxFaZ6HQdNgjlbgLtWl1KFwx1pnyLUX9UMKDOQrBfidGh-x4uGUPkV3Im_uFIhJkl6HA2ktw0SG-p7ZQGDAt4kiKT1Ya4"
+            alt=""
+            width="640"
+            height="480"
+          />
+          <div class="location-cta__pin">
+            <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">location_on</span>
+            Kattedan, Hyderabad
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="location-cta__info">
+          <h2 id="location-heading" class="location-cta__title">
+            Get Your <span class="text-cyan">Tech Fixed</span> Today
+          </h2>
+
+          <div class="location-cta__details">
+            <div class="contact-item">
+              <span class="material-symbols-outlined contact-item__icon" aria-hidden="true">location_on</span>
+              <span class="contact-item__text">Shop no 6-6-4/2 S, 48/13, Kattedan towards Aaramghar X Road, Hyderabad</span>
+            </div>
+            <div class="contact-item">
+              <span class="material-symbols-outlined contact-item__icon" aria-hidden="true">call</span>
+              <span class="contact-item__text"><a href="tel:09949989120">+91 99499 89120</a></span>
+            </div>
+            <div class="contact-item">
+              <span class="material-symbols-outlined contact-item__icon" aria-hidden="true">schedule</span>
+              <span class="contact-item__text">Mon–Sat: 10AM – 8PM</span>
+            </div>
+          </div>
+
+          <div class="location-cta__actions">
+            <a href="https://maps.google.com/?q=Kattedan+Hyderabad"
+               class="btn btn--primary btn-press"
+               target="_blank"
+               rel="noopener"
+               data-track="directions">
+              GET DIRECTIONS
+            </a>
+            <a href="tel:09949989120"
+               class="btn btn--outline btn-press"
+               data-track="call-service">
+              CALL SERVICE TEAM
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (injected by components.js) -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- Visually hidden utility -->
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</body>
+</html>

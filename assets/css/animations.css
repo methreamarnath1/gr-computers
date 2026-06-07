@@ -1,0 +1,249 @@
+/* ============================================================
+   GR COMPUTERS — animations.css
+   Keyframes, scroll reveals, hover effects, floating elements
+   ============================================================ */
+
+/* ============================================================
+   1. KEYFRAMES
+   ============================================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-20px); }
+}
+
+@keyframes float-subtle {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(10px, 15px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   2. FLOATING ANIMATION
+   ============================================================ */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-subtle {
+  animation: float-subtle 10s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+/* ============================================================
+   3. SCROLL-REVEAL (fade-up)
+   ============================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  will-change: opacity, transform;
+}
+
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delays */
+.fade-up--d1 { transition-delay: 0.1s; }
+.fade-up--d2 { transition-delay: 0.2s; }
+.fade-up--d3 { transition-delay: 0.3s; }
+.fade-up--d4 { transition-delay: 0.4s; }
+.fade-up--d5 { transition-delay: 0.5s; }
+
+/* ============================================================
+   4. PULSE DOT (status indicator)
+   ============================================================ */
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-secondary-container);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   5. GLOW BORDER ON HOVER
+   ============================================================ */
+.hover-glow {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: var(--glow-cyan);
+  border-color: rgba(0, 229, 255, 0.4);
+}
+
+/* ============================================================
+   6. CARD LIFT
+   ============================================================ */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+}
+
+/* ============================================================
+   7. IMAGE ZOOM ON HOVER (for group containers)
+   ============================================================ */
+.img-zoom-wrap {
+  overflow: hidden;
+}
+
+.img-zoom-wrap img {
+  transition: transform 0.7s ease;
+}
+
+.img-zoom-wrap:hover img,
+.glass-card:hover .img-zoom-wrap img {
+  transform: scale(1.08);
+}
+
+/* ============================================================
+   8. ARROW LINK HOVER
+   ============================================================ */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap 0.3s ease;
+}
+
+.arrow-link:hover {
+  gap: 10px;
+}
+
+/* ============================================================
+   9. BUTTON PRESS
+   ============================================================ */
+.btn-press {
+  transition: transform 0.15s ease;
+}
+
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* ============================================================
+   10. PARALLAX ORB (controlled by JS)
+   ============================================================ */
+.parallax-orb {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ============================================================
+   11. TEXT GRADIENT (accent)
+   ============================================================ */
+.text-gradient-cyan {
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary-container) 0%,
+    var(--color-tertiary) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   12. HERO GLOW ORBS (absolute, not fixed)
+   ============================================================ */
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: 0.15;
+  background: radial-gradient(circle, #00E5FF 0%, transparent 70%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ============================================================
+   13. LINE SHIMMER (decorative separator)
+   ============================================================ */
+.shimmer-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-secondary-container) 50%,
+    transparent 100%
+  );
+  opacity: 0.3;
+}
+
+/* ============================================================
+   14. ENTRANCE ANIMATION (for hero, triggered on load)
+   ============================================================ */
+.hero-enter {
+  animation: slide-in-up 0.8s ease-out both;
+}
+
+.hero-enter--d1 { animation-delay: 0.1s; }
+.hero-enter--d2 { animation-delay: 0.3s; }
+.hero-enter--d3 { animation-delay: 0.5s; }
+
+/* ============================================================
+   15. PAGE TRANSITION OVERLAY
+   ============================================================ */
+#page-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-background);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#page-overlay.active {
+  opacity: 1;
+}

@@ -1,0 +1,262 @@
+/* ============================================================
+   GR COMPUTERS — responsive.css
+   Mobile-first breakpoints and responsive overrides
+   ============================================================ */
+
+/* ============================================================
+   BREAKPOINTS REFERENCE
+   xs:  < 480px  (small phones)
+   sm:  480–767px (large phones)
+   md:  768–1023px (tablets)
+   lg:  1024–1279px (laptops)
+   xl:  1280px+ (desktop)
+   2xl: 1536px+ (large screens)
+   ============================================================ */
+
+/* ============================================================
+   1. CORE GRID UTILITIES
+   ============================================================ */
+.grid-cols-1    { display: grid; grid-template-columns: 1fr; }
+.grid-cols-2    { display: grid; grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3    { display: grid; grid-template-columns: repeat(3, 1fr); }
+.grid-cols-4    { display: grid; grid-template-columns: repeat(4, 1fr); }
+.grid-auto-fit  { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.gap-sm  { gap: var(--stack-sm); }
+.gap-md  { gap: var(--stack-md); }
+.gap-lg  { gap: var(--stack-lg); }
+.gap-g   { gap: var(--gutter); }
+
+.col-span-2  { grid-column: span 2; }
+
+/* Flex utilities */
+.flex          { display: flex; }
+.flex-col      { flex-direction: column; }
+.flex-wrap     { flex-wrap: wrap; }
+.items-start   { align-items: flex-start; }
+.items-center  { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+
+/* ============================================================
+   2. HIDE / SHOW UTILITIES
+   ============================================================ */
+.hidden-mobile  { display: none; }  /* hidden by default, shown on md+ */
+.show-mobile    { display: block; } /* shown by default, hidden on md+ */
+
+/* ============================================================
+   3. SMALL PHONES (< 480px)
+   ============================================================ */
+@media (max-width: 479px) {
+  :root {
+    --margin-x: 16px;
+    --stack-lg: 24px;
+    --section-gap: 56px;
+  }
+
+  .container {
+    padding-inline: var(--margin-x);
+  }
+
+  .navbar__brand-name {
+    font-size: 18px;
+  }
+
+  .hero-glow {
+    opacity: 0.08;
+    filter: blur(80px);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--stack-lg);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cta-banner {
+    padding: 40px var(--margin-x);
+  }
+
+  .cta-banner__actions {
+    flex-direction: column;
+  }
+
+  .cta-banner__actions .btn {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   4. MOBILE (< 768px)
+   ============================================================ */
+@media (max-width: 767px) {
+  :root {
+    --margin-x: 20px;
+    --section-gap: 64px;
+  }
+
+  /* Navbar: hide desktop nav, show hamburger */
+  .navbar__nav  { display: none; }
+  .navbar__hamburger { display: flex; }
+
+  /* Footer: single column */
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer__desc { max-width: 100%; }
+
+  /* Grid overrides for mobile */
+  .md\:grid-cols-2,
+  .md\:grid-cols-3,
+  .lg\:grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .col-span-2 { grid-column: span 1; }
+
+  /* Hero: single column */
+  .hero__visual { display: none; }
+  .hero__badge-card { display: none; }
+
+  /* Page hero: smaller text handled by clamp() */
+
+  /* Services page sidebar: hide */
+  .services-sidebar { display: none; }
+  .services-main   { padding-left: 0; }
+
+  /* Timeline: single column */
+  .timeline__line  { display: none; }
+  .timeline__item  { flex-direction: column !important; }
+  .timeline__dot   { display: none; }
+  .timeline__card  { width: 100% !important; text-align: left !important; }
+  .timeline__empty { display: none; }
+
+  /* FAQ grid: single column */
+  .faq-grid { grid-template-columns: 1fr; gap: var(--stack-lg); }
+
+  /* Location CTA: single column */
+  .location-cta { flex-direction: column; }
+  .location-cta__map  { height: 300px; width: 100%; }
+  .location-cta__info { width: 100%; }
+
+  .hero-enter--d2,
+  .hero-enter--d3 { animation-delay: 0.1s; }
+
+  /* Misc */
+  .hidden-mobile { display: none !important; }
+  .show-mobile   { display: block; }
+}
+
+/* ============================================================
+   5. TABLET (768px – 1023px)
+   ============================================================ */
+@media (min-width: 768px) {
+  :root {
+    --margin-x: 24px;
+    --section-gap: 80px;
+  }
+
+  /* Show desktop nav */
+  .navbar__nav       { display: flex; }
+  .navbar__hamburger { display: none; }
+
+  /* Show hidden-mobile items */
+  .hidden-mobile { display: block; }
+  .show-mobile   { display: none; }
+
+  /* Footer: 3 columns */
+  .footer__grid { grid-template-columns: 1.5fr 1fr 1fr; }
+
+  /* md: variants */
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .md\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .col-span-2 { grid-column: span 2; }
+
+  /* Timeline */
+  .timeline__line { display: block; }
+  .timeline__dot  { display: block; }
+
+  /* Location CTA */
+  .location-cta { flex-direction: row; }
+  .location-cta__map  { width: 50%; height: auto; min-height: 320px; }
+  .location-cta__info { width: 50%; }
+}
+
+/* ============================================================
+   6. LAPTOP (1024px – 1279px)
+   ============================================================ */
+@media (min-width: 1024px) {
+  :root {
+    --margin-x: 32px;
+  }
+
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+  /* Services sidebar visible */
+  .services-sidebar { display: block; }
+}
+
+/* ============================================================
+   7. DESKTOP (1280px+)
+   ============================================================ */
+@media (min-width: 1280px) {
+  :root {
+    --section-gap: 120px;
+  }
+}
+
+/* ============================================================
+   8. LARGE SCREENS (1536px+)
+   ============================================================ */
+@media (min-width: 1536px) {
+  :root {
+    --container-max: 1440px;
+  }
+}
+
+/* ============================================================
+   9. REDUCED MOTION PREFERENCE
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-up {
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-float,
+  .animate-float-subtle,
+  .animate-float-delayed {
+    animation: none;
+  }
+
+  .hero-glow { display: none; }
+}
+
+/* ============================================================
+   10. HIGH CONTRAST / PRINT
+   ============================================================ */
+@media print {
+  .navbar, .footer, .glow-orb, .hero-glow { display: none; }
+  body { background: white; color: black; }
+  .glass-card { border: 1px solid #ccc; }
+}
